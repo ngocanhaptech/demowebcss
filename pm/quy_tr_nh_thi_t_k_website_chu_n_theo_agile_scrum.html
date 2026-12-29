@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quy trình thiết kế website chuẩn theo Agile/Scrum</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .phase-body { display: block !important; }
+      .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
+      .border { border-color: #cbd5e1 !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
+
+  <!-- Toast Notification (Thay thế alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Đã sao chép nội dung!</span>
+    </div>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Doc Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Mở mục lục" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-500 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">SOP / Playbook</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">9 Phases • 12 Epics • 63 Stories</span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 dark:text-white truncate">Quy trình thiết kế website chuẩn Agile/Scrum</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Quick Search Input (Desktop) -->
+        <div class="relative hidden md:block w-56 lg:w-64">
+          <input id="global-search" type="text" placeholder="Tìm US01, Epic, Task..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" title="Chuyển chế độ Sáng/Tối" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+
+        <!-- Print Button -->
+        <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span class="hidden sm:inline">In tài liệu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden no-print">
+    <div id="mobile-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+    <aside class="fixed inset-y-0 left-0 w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-5 overflow-y-auto flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-bold text-slate-900 dark:text-white">Mục lục tài liệu</span>
+          <button id="close-mobile-menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <nav id="mobile-nav-links" class="space-y-1 text-sm"></nav>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Layout Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col lg:flex-row gap-8 items-start">
+
+      <!-- Left Sticky Sidebar TOC -->
+      <aside class="hidden lg:block w-72 shrink-0 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 no-print">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-3">Mục lục điều hướng</p>
+          <nav id="desktop-nav-links" class="space-y-1 text-sm">
+            <a href="#intro" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">Giới thiệu & Cấu trúc</a>
+            <a href="#section-1" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">1. Tổng quan vòng đời dự án</a>
+            <a href="#section-2" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">2. Quy ước Epic, Story, Task & SP</a>
+            <a href="#section-3" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">3. Quy trình chi tiết (9 Phases)</a>
+            <div class="pl-4 space-y-0.5 border-l-2 border-slate-100 dark:border-slate-800 ml-3 my-1 text-xs">
+              <a href="#phase-1" class="block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">Phase 1: Discovery & Requirement</a>
+              <a href="#phase-2" class="block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">Phase 2: Planning & IA</a>
+              <a href="#phase-3" class="block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">Phase 3: UX Design</a>
+              <a href="#phase-4" class="block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">Phase 4: UI Design</a>
+              <a href="#phase-5" class="block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">Phase 5: Development</a>
+              <a href="#phase-6" class="block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">Phase 6: Content & SEO</a>
+              <a href="#phase-7" class="block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">Phase 7: QA & UAT</a>
+              <a href="#phase-8" class="block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">Phase 8: Deployment & Handover</a>
+              <a href="#phase-9" class="block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">Phase 9: Maintenance</a>
+            </div>
+            <a href="#section-4" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">4. Tổng hợp Epic & Story Point</a>
+            <a href="#section-5" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">5. Kế hoạch Sprint tham khảo</a>
+            <a href="#section-6" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">6. Ma trận bàn giao & phê duyệt</a>
+            <a href="#section-7" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">7. DoR & DoD</a>
+            <a href="#section-8" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">8. Mẫu User Story (Jira/Notion)</a>
+            <a href="#section-9" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">9. Bộ tài liệu bàn giao dự án</a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Document Content -->
+      <main class="flex-1 min-w-0 space-y-12">
+
+        <!-- HERO / INTRO SECTION -->
+        <section id="intro" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 right-0 -mt-12 -mr-12 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 border border-brand-200 dark:border-brand-800">Agency & Product Standard</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">UI/UX • WordPress • Front-end</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-4">
+              Quy trình thiết kế website chuẩn theo Agile/Scrum
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              Dưới đây là quy trình thiết kế và phát triển website theo mô hình quản lý dự án thực tế, có thể áp dụng cho team Agency, Product, UI/UX Design, WordPress hoặc Front-end Development.
+            </p>
+
+            <!-- Hierarchy Flow Banner -->
+            <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-4 sm:p-5 mb-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Quy trình được tổ chức theo cấu trúc:</p>
+              <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+                <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white shadow-xs">Phase</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">Epic</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 border border-sky-200 dark:border-sky-800">User Story</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3 py-1.5 rounded-xl bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Task</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Deliverable</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Acceptance Criteria</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-brand-50/60 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900/60 text-slate-700 dark:text-slate-300 text-sm sm:text-base">
+              <svg class="w-5 h-5 text-brand-600 dark:text-brand-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <p><strong>Mục tiêu</strong> là quản lý được toàn bộ vòng đời dự án từ lúc tiếp nhận yêu cầu khách hàng đến khi website vận hành, bàn giao và bảo trì.</p>
+            </div>
+
+            <!-- Quick Key Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Giai đoạn</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">09 Phases</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Nhóm chức năng</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-brand-600 dark:text-brand-400 mt-0.5">12 Epics</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Hạng mục công việc</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-sky-600 dark:text-sky-400 mt-0.5">63 Stories</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tổng ước lượng</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">274 SP</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 1: TỔNG QUAN VÒNG ĐỜI DỰ ÁN -->
+        <section id="section-1" class="scroll-mt-24 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">1. Tổng quan vòng đời dự án</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="lifecycle-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- SECTION 2: QUY ƯỚC QUẢN LÝ EPIC, STORY, TASK VÀ STORY POINT -->
+        <section id="section-2" class="scroll-mt-24 space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">2. Quy ước quản lý Epic, Story, Task và Story Point</h2>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            <!-- Bảng 2.1: Cấu trúc phân rã công việc -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+              <div class="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Cấu trúc phân rã công việc</h3>
+              </div>
+              <div class="overflow-x-auto flex-1">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider">
+                      <th class="py-3 px-4 font-semibold">Cấp độ</th>
+                      <th class="py-3 px-4 font-semibold">Ý nghĩa</th>
+                      <th class="py-3 px-4 font-semibold">Ví dụ</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-3 px-4 font-semibold text-brand-600 dark:text-brand-400 whitespace-nowrap">Phase</td>
+                      <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Giai đoạn dự án</td>
+                      <td class="py-3 px-4 text-slate-500 dark:text-slate-400">UI Design</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-3 px-4 font-semibold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">Epic</td>
+                      <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Nhóm chức năng hoặc mục tiêu lớn</td>
+                      <td class="py-3 px-4 text-slate-500 dark:text-slate-400">Thiết kế giao diện</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-3 px-4 font-semibold text-sky-600 dark:text-sky-400 whitespace-nowrap">User Story</td>
+                      <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Nhu cầu có giá trị với người dùng</td>
+                      <td class="py-3 px-4 text-slate-500 dark:text-slate-400">Xem dịch vụ trên mobile</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-3 px-4 font-semibold text-teal-600 dark:text-teal-400 whitespace-nowrap">Task</td>
+                      <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Công việc cụ thể để hoàn thành Story</td>
+                      <td class="py-3 px-4 text-slate-500 dark:text-slate-400">Thiết kế trang dịch vụ</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-3 px-4 font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">Sub-task</td>
+                      <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Công việc kỹ thuật chi tiết</td>
+                      <td class="py-3 px-4 text-slate-500 dark:text-slate-400">Thiết lập typography</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-3 px-4 font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap">Deliverable</td>
+                      <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Sản phẩm đầu ra cần bàn giao</td>
+                      <td class="py-3 px-4 text-slate-500 dark:text-slate-400">File Figma</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-3 px-4 font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">Acceptance Criteria</td>
+                      <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Tiêu chí xác nhận hoàn thành</td>
+                      <td class="py-3 px-4 text-slate-500 dark:text-slate-400">Hiển thị đúng trên mobile</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bảng 2.2: Thang điểm Story Point -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+              <div class="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Thang điểm Story Point</h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Sử dụng dãy Fibonacci để ước lượng tương đối độ phức tạp, khối lượng và rủi ro của từng User Story.</p>
+              </div>
+              <div class="overflow-x-auto flex-1">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider">
+                      <th class="py-3 px-4 font-semibold">SP</th>
+                      <th class="py-3 px-4 font-semibold">Độ phức tạp</th>
+                      <th class="py-3 px-4 font-semibold">Ví dụ</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-2.5 px-4"><span class="inline-flex items-center justify-center w-8 h-6 rounded-lg font-mono font-bold text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">1</span></td>
+                      <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">Rất nhỏ</td>
+                      <td class="py-2.5 px-4 text-slate-600 dark:text-slate-400">Thay đổi text, màu sắc</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-2.5 px-4"><span class="inline-flex items-center justify-center w-8 h-6 rounded-lg font-mono font-bold text-xs bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">2</span></td>
+                      <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">Nhỏ</td>
+                      <td class="py-2.5 px-4 text-slate-600 dark:text-slate-400">Thiết kế một component đơn giản</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-2.5 px-4"><span class="inline-flex items-center justify-center w-8 h-6 rounded-lg font-mono font-bold text-xs bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">3</span></td>
+                      <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">Trung bình</td>
+                      <td class="py-2.5 px-4 text-slate-600 dark:text-slate-400">Xây dựng section hoặc form</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-2.5 px-4"><span class="inline-flex items-center justify-center w-8 h-6 rounded-lg font-mono font-bold text-xs bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">5</span></td>
+                      <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">Tương đối phức tạp</td>
+                      <td class="py-2.5 px-4 text-slate-600 dark:text-slate-400">Thiết kế một trang hoàn chỉnh</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-2.5 px-4"><span class="inline-flex items-center justify-center w-8 h-6 rounded-lg font-mono font-bold text-xs bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">8</span></td>
+                      <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">Phức tạp</td>
+                      <td class="py-2.5 px-4 text-slate-600 dark:text-slate-400">Xây dựng trang có nhiều trạng thái</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-2.5 px-4"><span class="inline-flex items-center justify-center w-8 h-6 rounded-lg font-mono font-bold text-xs bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300">13</span></td>
+                      <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">Rất phức tạp</td>
+                      <td class="py-2.5 px-4 text-slate-600 dark:text-slate-400">Tích hợp hệ thống bên ngoài</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                      <td class="py-2.5 px-4"><span class="inline-flex items-center justify-center w-8 h-6 rounded-lg font-mono font-bold text-xs bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">21+</span></td>
+                      <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">Quá lớn</td>
+                      <td class="py-2.5 px-4 text-slate-600 dark:text-slate-400">Cần chia thành nhiều Story</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-4 bg-amber-50/70 dark:bg-amber-950/30 border-t border-amber-200/70 dark:border-amber-900/60 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                <strong>Lưu ý:</strong> Story Point không phải số giờ làm việc. SP được ước lượng cho Story; Task bên dưới có thể được quản lý bằng giờ. Các mức điểm phía dưới là baseline tham khảo, cần điều chỉnh sau khi chốt phạm vi dự án.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: QUY TRÌNH CHI TIẾT: EPIC – STORY – TASK – DELIVERABLE -->
+        <section id="section-3" class="scroll-mt-24 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">3. Quy trình chi tiết: Epic – Story – Task – Deliverable</h2>
+            </div>
+
+            <!-- Controls: Expand/Collapse All & Mobile Search -->
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button id="expand-all-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                Mở rộng tất cả
+              </button>
+              <button id="collapse-all-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                Thu gọn tất cả
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile Search Bar -->
+          <div class="md:hidden no-print">
+            <div class="relative">
+              <input id="mobile-search" type="text" placeholder="Tìm kiếm User Story, ID (US01...), Task..." class="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 outline-none focus:border-brand-500" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Quick Phase Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-2 no-print" id="phase-filter-pills">
+            <button data-phase="all" class="phase-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white whitespace-nowrap transition">Tất cả 9 Phases</button>
+            <button data-phase="1" class="phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition">Phase 1</button>
+            <button data-phase="2" class="phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition">Phase 2</button>
+            <button data-phase="3" class="phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition">Phase 3</button>
+            <button data-phase="4" class="phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition">Phase 4</button>
+            <button data-phase="5" class="phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition">Phase 5</button>
+            <button data-phase="6" class="phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition">Phase 6</button>
+            <button data-phase="7" class="phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition">Phase 7</button>
+            <button data-phase="8" class="phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition">Phase 8</button>
+            <button data-phase="9" class="phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition">Phase 9</button>
+          </div>
+
+          <!-- Empty Search State -->
+          <div id="no-search-results" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <p class="text-slate-600 dark:text-slate-400 font-medium">Không tìm thấy User Story hoặc Task nào phù hợp với từ khóa tìm kiếm.</p>
+            <button id="reset-search-btn" class="mt-3 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">Xóa bộ lọc</button>
+          </div>
+
+          <!-- Container for all 9 Phases -->
+          <div id="phases-container" class="space-y-6">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- SECTION 4 & 5: TỔNG HỢP EPIC & KẾ HOẠCH SPRINT -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+          <!-- SECTION 4 -->
+          <section id="section-4" class="scroll-mt-24 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">4. Tổng hợp Epic và Story Point</h2>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                <p class="text-sm text-slate-600 dark:text-slate-300">Đây là backlog mẫu cho website doanh nghiệp có CMS, nhiều page template, blog, portfolio và form liên hệ.</p>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider">
+                      <th class="py-3 px-4 font-semibold">Epic</th>
+                      <th class="py-3 px-4 font-semibold">Nội dung</th>
+                      <th class="py-3 px-4 font-semibold text-right">SP</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800" id="epic-summary-tbody">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                  <tfoot>
+                    <tr class="bg-brand-50/80 dark:bg-brand-950/50 border-t-2 border-brand-200 dark:border-brand-800 font-bold text-slate-900 dark:text-white">
+                      <td class="py-3.5 px-4 text-brand-700 dark:text-brand-300">Tổng</td>
+                      <td class="py-3.5 px-4">12 Epic – 63 Story</td>
+                      <td class="py-3.5 px-4 text-right font-mono text-base text-brand-700 dark:text-brand-300">274 SP</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <div class="p-4 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                Tổng điểm bao gồm cả bảo trì sau bàn giao, không phải chỉ khối lượng thiết kế UI/UX. Đây là ước lượng tham khảo, chưa phải cam kết tiến độ.
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5 -->
+          <section id="section-5" class="scroll-mt-24 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">5. Kế hoạch Sprint tham khảo</h2>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                <p class="text-sm text-slate-600 dark:text-slate-300">Giả định mỗi Sprint kéo dài 2 tuần, team có năng lực khoảng 40–45 SP/Sprint.</p>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider">
+                      <th class="py-3 px-4 font-semibold">Sprint</th>
+                      <th class="py-3 px-4 font-semibold">Phạm vi</th>
+                      <th class="py-3 px-4 font-semibold text-right">SP</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800" id="sprint-plan-tbody">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-4 bg-sky-50/70 dark:bg-sky-950/30 border-t border-sky-200/70 dark:border-sky-900/60 text-xs sm:text-sm text-sky-950 dark:text-sky-200">
+                <strong>Thời gian tham khảo:</strong> khoảng 16 tuần nếu thực hiện tuần tự theo kế hoạch trên. Có thể rút ngắn nếu Content, Design và Development triển khai song song, nhưng cần kiểm soát dependency và công suất thực tế của team.
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SECTION 6: MA TRẬN BÀN GIAO VÀ PHÊ DUYỆT -->
+        <section id="section-6" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0">6</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">6. Ma trận bàn giao và phê duyệt</h2>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-5 font-semibold">Giai đoạn</th>
+                    <th class="py-3.5 px-5 font-semibold">Người thực hiện</th>
+                    <th class="py-3.5 px-5 font-semibold">Người phê duyệt</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800" id="approval-matrix-tbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: DEFINITION OF READY VÀ DEFINITION OF DONE -->
+        <section id="section-7" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0">7</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">7. Definition of Ready và Definition of Done</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- DoR Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-mono font-bold text-xs">DoR</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Definition of Ready — Story sẵn sàng thực hiện</h3>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-sky-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Có mô tả User Story rõ ràng.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-sky-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Có Acceptance Criteria.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-sky-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Có tài liệu hoặc thiết kế liên quan.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-sky-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Dependency đã được xác định.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-sky-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Đã ước lượng Story Point.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-sky-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Có người chịu trách nhiệm.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- DoD Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-mono font-bold text-xs">DoD</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Definition of Done — Story được xác nhận hoàn thành</h3>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Đã hoàn thành toàn bộ Task.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Đáp ứng Acceptance Criteria.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Đã review thiết kế hoặc code.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Đã kiểm thử.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Không còn lỗi nghiêm trọng.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Deliverable được cập nhật và phê duyệt.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 8: MẪU USER STORY CHUẨN ĐỂ NHẬP JIRA, CLICKUP HOẶC NOTION -->
+        <section id="section-8" class="scroll-mt-24 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0">8</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">8. Mẫu User Story chuẩn để nhập Jira, ClickUp hoặc Notion</h2>
+            </div>
+            <button id="copy-jira-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-brand-600 hover:bg-slate-800 dark:hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition self-start sm:self-auto no-print">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>Copy mẫu User Story</span>
+            </button>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <!-- Ticket Header Bar -->
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold">Story ID: US-019</span>
+                <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Epic: E05 – High-fidelity UI Design</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 text-xs font-semibold">Priority: Must Have</span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-mono text-xs font-bold">Story Point: 8</span>
+              </div>
+            </div>
+
+            <!-- Ticket Content -->
+            <div id="jira-template-content" class="p-6 space-y-6 text-sm">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Story</p>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Thiết kế giao diện Homepage</h3>
+              </div>
+
+              <div class="p-4 rounded-xl bg-brand-50/60 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900/60">
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">User Story</p>
+                <p class="text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
+                  Là một khách hàng tiềm năng, tôi muốn hiểu doanh nghiệp cung cấp dịch vụ gì ngay khi truy cập trang chủ, để quyết định có tiếp tục tìm hiểu hoặc liên hệ hay không.
+                </p>
+              </div>
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Dependencies</p>
+                <p class="text-slate-700 dark:text-slate-300 font-medium">Approved Wireframe, Design System, Brand Guidelines.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+                <!-- Tasks -->
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Tasks</p>
+                  <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+                    <li class="flex items-start gap-2"><span class="text-brand-500 font-bold">•</span><span>Thiết kế Hero Banner.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-brand-500 font-bold">•</span><span>Thiết kế khu vực giới thiệu.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-brand-500 font-bold">•</span><span>Thiết kế danh sách dịch vụ.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-brand-500 font-bold">•</span><span>Thiết kế portfolio và testimonials.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-brand-500 font-bold">•</span><span>Thiết kế CTA.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-brand-500 font-bold">•</span><span>Thiết kế phiên bản mobile.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-brand-500 font-bold">•</span><span>Review và bàn giao developer.</span></li>
+                  </ul>
+                </div>
+
+                <!-- Deliverables -->
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800">
+                  <p class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3">Deliverables</p>
+                  <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+                    <li class="flex items-start gap-2"><span class="text-amber-500 font-bold">•</span><span>Homepage Desktop UI.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-amber-500 font-bold">•</span><span>Homepage Mobile UI.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-amber-500 font-bold">•</span><span>Interactive Prototype.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-amber-500 font-bold">•</span><span>Component Specifications.</span></li>
+                  </ul>
+                </div>
+
+                <!-- Acceptance Criteria -->
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800">
+                  <p class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">Acceptance Criteria</p>
+                  <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+                    <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span>Thông điệp chính hiển thị rõ ở Hero.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span>CTA dễ nhận biết.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span>Các section đúng wireframe đã duyệt.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span>Responsive theo breakpoint quy định.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span>Sử dụng đúng Design System.</span></li>
+                    <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span>Được khách hàng phê duyệt.</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">Definition of Done</p>
+                <p class="text-slate-800 dark:text-slate-200 font-medium">Thiết kế hoàn chỉnh, đã review, được duyệt và sẵn sàng chuyển sang Development.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 9: BỘ TÀI LIỆU CẦN BÀN GIAO TOÀN DỰ ÁN -->
+        <section id="section-9" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center shrink-0">9</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">9. Bộ tài liệu cần bàn giao toàn dự án</h2>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-5 font-semibold w-1/3">Nhóm</th>
+                    <th class="py-3.5 px-5 font-semibold">Deliverables</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800" id="project-deliverables-tbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="pt-6 pb-12 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <p>Quy trình thiết kế website chuẩn theo Agile/Scrum • SOP Document</p>
+          <a href="#intro" class="inline-flex items-center gap-1.5 font-semibold text-brand-600 dark:text-brand-400 hover:underline no-print">
+            <span>Lên đầu trang</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+          </a>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // DATA: 100% NỘI DUNG TIẾNG VIỆT TỪ NGƯỜI DÙNG
+    // ==========================================
+
+    const lifecycleData = [
+      { num: '01', title: 'Discovery & Requirement', desc: 'Thu thập yêu cầu, nghiên cứu, xác định mục tiêu', target: '#phase-1' },
+      { num: '02', title: 'Planning & Architecture', desc: 'Lập kế hoạch, sitemap, kiến trúc thông tin', target: '#phase-2' },
+      { num: '03', title: 'UX Design', desc: 'User flow, wireframe, trải nghiệm người dùng', target: '#phase-3' },
+      { num: '04', title: 'UI Design', desc: 'Design system, giao diện desktop và mobile', target: '#phase-4' },
+      { num: '05', title: 'Development', desc: 'Frontend, CMS, backend và tích hợp', target: '#phase-5' },
+      { num: '06', title: 'Content & SEO', desc: 'Nội dung, hình ảnh, metadata, SEO kỹ thuật', target: '#phase-6' },
+      { num: '07', title: 'QA & UAT', desc: 'Kiểm thử, sửa lỗi, nghiệm thu khách hàng', target: '#phase-7' },
+      { num: '08', title: 'Deployment & Handover', desc: 'Go-live, bàn giao, hướng dẫn sử dụng', target: '#phase-8' },
+      { num: '09', title: 'Maintenance & Optimization', desc: 'Bảo trì, đo lường và cải tiến', target: '#phase-9' },
+    ];
+
+    const phasesData = [
+      {
+        id: 1,
+        title: 'Phase 1 — Discovery & Requirement',
+        epics: [
+          {
+            code: 'Epic E01: Website Discovery',
+            stories: [
+              { id: 'US01', story: 'Là khách hàng, tôi muốn xác định mục tiêu website để hỗ trợ kinh doanh', sp: 3, tasks: 'Kickoff meeting, xác định KPI' },
+              { id: 'US02', story: 'Là khách hàng, tôi muốn hiểu đối tượng mục tiêu', sp: 3, tasks: 'Nghiên cứu khách hàng, tạo persona' },
+              { id: 'US03', story: 'Là team thiết kế, tôi muốn phân tích đối thủ', sp: 5, tasks: 'Benchmark, phân tích UX/UI' },
+              { id: 'US04', story: 'Là khách hàng, tôi muốn thống nhất phạm vi website', sp: 5, tasks: 'Liệt kê trang, chức năng, yêu cầu CMS' },
+              { id: 'US05', story: 'Là PM, tôi muốn xác định rủi ro dự án', sp: 2, tasks: 'Risk log, dependency, ngân sách' },
+            ]
+          }
+        ],
+        deliverables: [
+          'Project Brief',
+          'Requirement Specification',
+          'User Persona',
+          'Competitor Analysis',
+          'Scope of Work',
+          'Risk Register'
+        ],
+        acceptanceCriteria: [
+          'Khách hàng xác nhận mục tiêu, phạm vi, chức năng và yêu cầu thương hiệu.'
+        ]
+      },
+      {
+        id: 2,
+        title: 'Phase 2 — Planning & Information Architecture',
+        epics: [
+          {
+            code: 'Epic E02: Website Architecture & Planning',
+            stories: [
+              { id: 'US06', story: 'Người dùng muốn tìm thông tin dễ dàng', sp: 3, tasks: 'Xây dựng sitemap' },
+              { id: 'US07', story: 'Người dùng muốn điều hướng rõ ràng', sp: 3, tasks: 'Thiết kế cấu trúc menu' },
+              { id: 'US08', story: 'Khách hàng muốn quản lý nội dung dễ dàng', sp: 5, tasks: 'Xác định page template, CPT, taxonomy' },
+              { id: 'US09', story: 'PM muốn kiểm soát tiến độ dự án', sp: 3, tasks: 'Backlog, milestone, phân bổ nguồn lực' },
+              { id: 'US10', story: 'SEO muốn website có cấu trúc chuẩn', sp: 3, tasks: 'URL structure, internal linking' },
+            ]
+          }
+        ],
+        deliverables: [
+          'Sitemap',
+          'Information Architecture',
+          'Content Model',
+          'Product Backlog',
+          'Project Timeline'
+        ],
+        acceptanceCriteria: [
+          'Toàn bộ trang, chức năng, quan hệ nội dung và mức ưu tiên được xác định rõ.'
+        ]
+      },
+      {
+        id: 3,
+        title: 'Phase 3 — UX Design',
+        epics: [
+          {
+            code: 'Epic E03: User Experience Design',
+            stories: [
+              { id: 'US11', story: 'Người dùng muốn hiểu hành trình truy cập website', sp: 3, tasks: 'User journey mapping' },
+              { id: 'US12', story: 'Người dùng muốn hoàn thành mục tiêu nhanh chóng', sp: 3, tasks: 'Xây dựng user flow' },
+              { id: 'US13', story: 'Khách hàng muốn hình dung bố cục trước khi thiết kế UI', sp: 5, tasks: 'Wireframe các trang chính' },
+              { id: 'US14', story: 'Người dùng muốn thao tác tốt trên mobile', sp: 3, tasks: 'Responsive wireframe' },
+              { id: 'US15', story: 'Người dùng muốn dễ dàng liên hệ hoặc đăng ký', sp: 3, tasks: 'Tối ưu luồng CTA và form' },
+            ]
+          }
+        ],
+        deliverables: [
+          'User Journey Map',
+          'User Flow',
+          'Desktop Wireframe',
+          'Mobile Wireframe',
+          'Low-fidelity Prototype'
+        ],
+        acceptanceCriteria: [
+          'Wireframe được duyệt, đầy đủ các luồng chính và không còn thay đổi lớn về bố cục.'
+        ]
+      },
+      {
+        id: 4,
+        title: 'Phase 4 — UI Design',
+        epics: [
+          {
+            code: 'Epic E04: Design System',
+            stories: [
+              { id: 'US16', story: 'Thương hiệu muốn giao diện nhất quán', sp: 5, tasks: 'Color, typography, spacing' },
+              { id: 'US17', story: 'Designer muốn tái sử dụng component', sp: 5, tasks: 'Button, form, card, navigation' },
+              { id: 'US18', story: 'Người dùng muốn nhận diện thương hiệu', sp: 3, tasks: 'Logo, icon, visual direction' },
+            ]
+          },
+          {
+            code: 'Epic E05: High-fidelity UI',
+            stories: [
+              { id: 'US19', story: 'Người dùng muốn hiểu giá trị thương hiệu ngay tại homepage', sp: 8, tasks: 'Thiết kế homepage' },
+              { id: 'US20', story: 'Người dùng muốn hiểu thông tin doanh nghiệp', sp: 5, tasks: 'Thiết kế About' },
+              { id: 'US21', story: 'Người dùng muốn tìm dịch vụ phù hợp', sp: 5, tasks: 'Thiết kế Service Listing' },
+              { id: 'US22', story: 'Người dùng muốn xem chi tiết dịch vụ', sp: 5, tasks: 'Thiết kế Service Detail' },
+              { id: 'US23', story: 'Người dùng muốn xem dự án đã triển khai', sp: 5, tasks: 'Thiết kế Portfolio/Case Study' },
+              { id: 'US24', story: 'Người dùng muốn đọc tin tức', sp: 5, tasks: 'Thiết kế Blog Listing/Detail' },
+              { id: 'US25', story: 'Người dùng muốn liên hệ doanh nghiệp', sp: 3, tasks: 'Thiết kế Contact' },
+              { id: 'US26', story: 'Người dùng muốn sử dụng website trên mọi thiết bị', sp: 8, tasks: 'Responsive UI' },
+              { id: 'US27', story: 'Người dùng muốn trải nghiệm trạng thái tương tác', sp: 3, tasks: 'Hover, focus, loading, empty state' },
+            ]
+          }
+        ],
+        deliverables: [
+          'Moodboard',
+          'Design System',
+          'UI Kit / Component Library',
+          'Desktop UI',
+          'Mobile UI',
+          'Interactive Prototype',
+          'Developer Handoff'
+        ],
+        acceptanceCriteria: [
+          'Giao diện được khách hàng duyệt.',
+          'Component có đầy đủ trạng thái.',
+          'Responsive tại các breakpoint đã thống nhất.',
+          'Typography, màu sắc và spacing nhất quán.',
+          'Có kiểm tra contrast và khả năng truy cập.'
+        ]
+      },
+      {
+        id: 5,
+        title: 'Phase 5 — Development',
+        epics: [
+          {
+            code: 'Epic E06: Infrastructure & CMS Setup',
+            stories: [
+              { id: 'US28', story: 'Developer muốn có môi trường phát triển riêng', sp: 3, tasks: 'Local, staging, Git' },
+              { id: 'US29', story: 'Admin muốn quản lý website dễ dàng', sp: 5, tasks: 'Cài CMS, theme, cấu hình' },
+              { id: 'US30', story: 'Admin muốn quản lý nội dung động', sp: 5, tasks: 'CPT, taxonomy, custom fields' },
+              { id: 'US31', story: 'Developer muốn website an toàn', sp: 3, tasks: 'Phân quyền, bảo mật cơ bản' },
+            ]
+          },
+          {
+            code: 'Epic E07: Front-end Implementation',
+            stories: [
+              { id: 'US32', story: 'Người dùng muốn giao diện đúng với thiết kế', sp: 8, tasks: 'Global CSS, typography, layout' },
+              { id: 'US33', story: 'Người dùng muốn điều hướng thuận tiện', sp: 5, tasks: 'Header, footer, menu' },
+              { id: 'US34', story: 'Người dùng muốn xem homepage', sp: 8, tasks: 'Hero, section, animation' },
+              { id: 'US35', story: 'Người dùng muốn xem các trang nội dung', sp: 8, tasks: 'Page templates' },
+              { id: 'US36', story: 'Người dùng muốn xem danh sách và chi tiết bài viết', sp: 5, tasks: 'Archive, single template' },
+              { id: 'US37', story: 'Người dùng muốn sử dụng website trên mobile', sp: 5, tasks: 'Responsive implementation' },
+            ]
+          },
+          {
+            code: 'Epic E08: Functional Development & Integration',
+            stories: [
+              { id: 'US38', story: 'Người dùng muốn gửi yêu cầu liên hệ', sp: 3, tasks: 'Form, validation, notification' },
+              { id: 'US39', story: 'Admin muốn nhận thông tin khách hàng', sp: 5, tasks: 'SMTP, CRM hoặc email integration' },
+              { id: 'US40', story: 'Người dùng muốn tìm nội dung', sp: 5, tasks: 'Search, filter' },
+              { id: 'US41', story: 'Marketing muốn đo lường chuyển đổi', sp: 3, tasks: 'GA4, GTM, event tracking' },
+              { id: 'US42', story: 'SEO muốn website được index chính xác', sp: 3, tasks: 'SEO plugin, schema, sitemap' },
+            ]
+          }
+        ],
+        deliverables: [
+          'Source Code',
+          'Git Repository',
+          'Staging Website',
+          'CMS & Data Model',
+          'Reusable Components',
+          'Integration Configuration'
+        ],
+        acceptanceCriteria: [
+          'Website hoạt động đúng thiết kế, chức năng và luồng dữ liệu; không có lỗi blocking.'
+        ]
+      },
+      {
+        id: 6,
+        title: 'Phase 6 — Content & SEO',
+        epics: [
+          {
+            code: 'Epic E09: Content Production & SEO',
+            stories: [
+              { id: 'US43', story: 'Người dùng muốn hiểu thông điệp thương hiệu', sp: 5, tasks: 'Copywriting' },
+              { id: 'US44', story: 'Người dùng muốn xem hình ảnh phù hợp', sp: 3, tasks: 'Chọn, xử lý, tối ưu media' },
+              { id: 'US45', story: 'Admin muốn cập nhật đầy đủ nội dung', sp: 5, tasks: 'Content entry' },
+              { id: 'US46', story: 'SEO muốn từng trang có metadata phù hợp', sp: 5, tasks: 'Title, description, heading' },
+              { id: 'US47', story: 'SEO muốn công cụ tìm kiếm hiểu website', sp: 3, tasks: 'Schema, robots, sitemap' },
+            ]
+          }
+        ],
+        deliverables: [
+          'Content Matrix',
+          'Approved Copy',
+          'Optimized Media Library',
+          'SEO Checklist',
+          'On-page SEO Implementation'
+        ],
+        acceptanceCriteria: [
+          'Không còn placeholder, ảnh lỗi, link lỗi hoặc thiếu nội dung bắt buộc.'
+        ]
+      },
+      {
+        id: 7,
+        title: 'Phase 7 — QA & UAT',
+        epics: [
+          {
+            code: 'Epic E10: Quality Assurance',
+            stories: [
+              { id: 'US48', story: 'Người dùng muốn website hiển thị đúng', sp: 5, tasks: 'Visual regression' },
+              { id: 'US49', story: 'Người dùng muốn sử dụng website trên nhiều thiết bị', sp: 5, tasks: 'Cross-browser/device testing' },
+              { id: 'US50', story: 'Người dùng muốn các chức năng hoạt động ổn định', sp: 5, tasks: 'Functional testing' },
+              { id: 'US51', story: 'Người dùng muốn website tải nhanh', sp: 5, tasks: 'Core Web Vitals, performance test' },
+              { id: 'US52', story: 'Người dùng muốn thông tin được bảo vệ', sp: 5, tasks: 'Security checklist' },
+              { id: 'US53', story: 'Khách hàng muốn nghiệm thu website', sp: 5, tasks: 'UAT, feedback, bug fixing' },
+            ]
+          }
+        ],
+        deliverables: [
+          'Test Plan',
+          'Test Cases',
+          'Bug Report',
+          'Performance Report',
+          'UAT Sign-off'
+        ],
+        acceptanceCriteria: [
+          'Không còn lỗi Critical hoặc Blocker.',
+          'Lỗi High được xử lý hoặc có phương án được duyệt.',
+          'Form, tracking và chức năng chính hoạt động đúng.',
+          'Khách hàng xác nhận UAT.'
+        ]
+      },
+      {
+        id: 8,
+        title: 'Phase 8 — Deployment & Handover',
+        epics: [
+          {
+            code: 'Epic E11: Go-live & Handover',
+            stories: [
+              { id: 'US54', story: 'Khách hàng muốn website hoạt động trên domain chính', sp: 5, tasks: 'Backup, migration, DNS, SSL' },
+              { id: 'US55', story: 'Marketing muốn hệ thống tracking hoạt động', sp: 3, tasks: 'Kiểm tra GA4, GTM, Search Console' },
+              { id: 'US56', story: 'SEO muốn tránh lỗi sau migration', sp: 3, tasks: 'Redirect, canonical, index check' },
+              { id: 'US57', story: 'Admin muốn tự quản trị website', sp: 3, tasks: 'Hướng dẫn CMS, training' },
+              { id: 'US58', story: 'Khách hàng muốn nhận đầy đủ tài sản dự án', sp: 2, tasks: 'Bàn giao source, account, tài liệu' },
+            ]
+          }
+        ],
+        deliverables: [
+          'Production Website',
+          'Deployment Checklist',
+          'Backup & Rollback Plan',
+          'Admin Manual',
+          'Training Material',
+          'Handover Document'
+        ],
+        acceptanceCriteria: [
+          'Website truy cập ổn định trên domain chính, SSL hợp lệ, backup thành công và khách hàng xác nhận bàn giao.'
+        ]
+      },
+      {
+        id: 9,
+        title: 'Phase 9 — Maintenance & Optimization',
+        epics: [
+          {
+            code: 'Epic E12: Website Maintenance & Growth',
+            stories: [
+              { id: 'US59', story: 'Khách hàng muốn website luôn ổn định', sp: 3, tasks: 'Uptime monitoring' },
+              { id: 'US60', story: 'Admin muốn website được cập nhật an toàn', sp: 5, tasks: 'Update CMS, plugin, backup' },
+              { id: 'US61', story: 'Marketing muốn đánh giá hiệu quả website', sp: 5, tasks: 'Phân tích traffic, conversion' },
+              { id: 'US62', story: 'Người dùng muốn trải nghiệm tốt hơn', sp: 5, tasks: 'UX audit, A/B testing' },
+              { id: 'US63', story: 'Khách hàng muốn phát triển thêm tính năng', sp: 5, tasks: 'Backlog cải tiến' },
+            ]
+          }
+        ],
+        deliverables: [
+          'Maintenance Report',
+          'Security & Backup Log',
+          'Analytics Report',
+          'Optimization Backlog',
+          'Release Notes'
+        ],
+        acceptanceCriteria: [
+          'Có chu kỳ bảo trì, báo cáo và quy trình tiếp nhận yêu cầu thay đổi rõ ràng.'
+        ]
+      }
+    ];
+
+    const epicSummaryData = [
+      { epic: 'E01', content: 'Discovery', sp: 18 },
+      { epic: 'E02', content: 'Architecture & Planning', sp: 17 },
+      { epic: 'E03', content: 'UX Design', sp: 17 },
+      { epic: 'E04', content: 'Design System', sp: 13 },
+      { epic: 'E05', content: 'High-fidelity UI', sp: 45 },
+      { epic: 'E06', content: 'CMS & Infrastructure', sp: 16 },
+      { epic: 'E07', content: 'Front-end', sp: 39 },
+      { epic: 'E08', content: 'Integration', sp: 19 },
+      { epic: 'E09', content: 'Content & SEO', sp: 21 },
+      { epic: 'E10', content: 'QA & UAT', sp: 30 },
+      { epic: 'E11', content: 'Deployment', sp: 16 },
+      { epic: 'E12', content: 'Maintenance', sp: 23 },
+    ];
+
+    const sprintPlanData = [
+      { sprint: 'Sprint 1', scope: 'E01, E02', sp: 35 },
+      { sprint: 'Sprint 2', scope: 'E03, E04', sp: 30 },
+      { sprint: 'Sprint 3', scope: 'E05', sp: 45 },
+      { sprint: 'Sprint 4', scope: 'E06, một phần E07', sp: 39 },
+      { sprint: 'Sprint 5', scope: 'E07 còn lại, một phần E08', sp: 35 },
+      { sprint: 'Sprint 6', scope: 'E08 còn lại, E09', sp: 25 },
+      { sprint: 'Sprint 7', scope: 'E10', sp: 30 },
+      { sprint: 'Sprint 8', scope: 'E11', sp: 16 },
+      { sprint: 'Sau Go-live', scope: 'E12 – Maintenance', sp: 23 },
+    ];
+
+    const approvalMatrixData = [
+      { stage: 'Discovery', executor: 'PM, BA', approver: 'Khách hàng' },
+      { stage: 'Architecture', executor: 'PM, BA, SEO', approver: 'PM/Khách hàng' },
+      { stage: 'UX', executor: 'UX Designer', approver: 'Khách hàng' },
+      { stage: 'UI', executor: 'UI Designer', approver: 'Khách hàng' },
+      { stage: 'Development', executor: 'Developer', approver: 'Tech Lead' },
+      { stage: 'Content', executor: 'Content, SEO', approver: 'Khách hàng' },
+      { stage: 'QA', executor: 'Tester, Developer', approver: 'QA Lead' },
+      { stage: 'UAT', executor: 'Khách hàng', approver: 'Khách hàng' },
+      { stage: 'Go-live', executor: 'DevOps, Developer', approver: 'PM' },
+      { stage: 'Handover', executor: 'PM, Developer', approver: 'Khách hàng' },
+    ];
+
+    const projectDeliverablesData = [
+      { group: 'Quản trị dự án', deliverables: 'Project Brief, Scope, Backlog, Timeline, Risk Register' },
+      { group: 'UX', deliverables: 'Sitemap, Persona, Journey, User Flow, Wireframe' },
+      { group: 'UI', deliverables: 'Figma, Design System, UI Kit, Prototype' },
+      { group: 'Development', deliverables: 'Source Code, Repository, CMS, Staging' },
+      { group: 'Content & SEO', deliverables: 'Content Matrix, Media, Metadata, SEO Checklist' },
+      { group: 'QA', deliverables: 'Test Cases, Bug Report, UAT Sign-off' },
+      { group: 'Deployment', deliverables: 'Backup, Rollback Plan, Production Checklist' },
+      { group: 'Handover', deliverables: 'Tài khoản, tài liệu quản trị, hướng dẫn sử dụng' },
+      { group: 'Maintenance', deliverables: 'Báo cáo bảo trì, Analytics, Backlog cải tiến' },
+    ];
+
+    // ==========================================
+    // HELPER: STORY POINT BADGE COLOR
+    // ==========================================
+    function getSpBadgeClass(sp) {
+      if (sp <= 2) return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
+      if (sp === 3) return 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 border-sky-200 dark:border-sky-800';
+      if (sp === 5) return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800';
+      return 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+    }
+
+    // ==========================================
+    // RENDER FUNCTIONS
+    // ==========================================
+
+    // 1. Render Lifecycle Cards
+    function renderLifecycle() {
+      const container = document.getElementById('lifecycle-grid');
+      container.innerHTML = lifecycleData.map(item => `
+        <a href="${item.target}" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-md transition-all flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 font-mono font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+            ${item.num}
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${item.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // 2. Render All 9 Phases
+    function renderPhases(searchTerm = '', selectedPhase = 'all') {
+      const container = document.getElementById('phases-container');
+      const noResults = document.getElementById('no-search-results');
+      const query = searchTerm.trim().toLowerCase();
+
+      let totalVisiblePhases = 0;
+
+      const html = phasesData.map(phase => {
+        if (selectedPhase !== 'all' && String(phase.id) !== selectedPhase) {
+          return '';
+        }
+
+        // Filter epics & stories if search query exists
+        const filteredEpics = phase.epics.map(epic => {
+          const matchedStories = epic.stories.filter(s =>
+            !query ||
+            s.id.toLowerCase().includes(query) ||
+            s.story.toLowerCase().includes(query) ||
+            s.tasks.toLowerCase().includes(query) ||
+            epic.code.toLowerCase().includes(query) ||
+            phase.title.toLowerCase().includes(query)
+          );
+          return { ...epic, stories: matchedStories };
+        }).filter(epic => epic.stories.length > 0);
+
+        if (filteredEpics.length === 0) {
+          return '';
+        }
+
+        totalVisiblePhases++;
+
+        // Calculate phase SP & Story count
+        const phaseStoriesCount = filteredEpics.reduce((acc, e) => acc + e.stories.length, 0);
+        const phaseSpTotal = filteredEpics.reduce((acc, e) => acc + e.stories.reduce((sAcc, s) => sAcc + s.sp, 0), 0);
+
+        return `
+          <article id="phase-${phase.id}" data-phase-id="${phase.id}" class="phase-card scroll-mt-24 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <!-- Phase Header (Accordion Trigger) -->
+            <button type="button" onclick="togglePhase(${phase.id})" class="w-full text-left px-5 sm:px-6 py-4 sm:py-5 bg-slate-50/90 dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-800 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">0${phase.id}</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">${phase.title}</h3>
+              </div>
+              <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  ${phaseStoriesCount} Stories
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+                  ${phaseSpTotal} SP
+                </span>
+                <svg id="chevron-phase-${phase.id}" class="w-5 h-5 text-slate-400 transform rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </button>
+
+            <!-- Phase Body -->
+            <div id="body-phase-${phase.id}" class="phase-body p-5 sm:p-6 space-y-6">
+              ${filteredEpics.map(epic => {
+                const epicSp = epic.stories.reduce((sum, item) => sum + item.sp, 0);
+                return `
+                  <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="font-bold text-sm sm:text-base text-indigo-700 dark:text-indigo-400 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                        <span>${epic.code}</span>
+                      </h4>
+                      <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">Tổng Epic: ${epicSp} SP</span>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                      <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                          <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                            <th class="py-3 px-4 font-semibold w-20">ID</th>
+                            <th class="py-3 px-4 font-semibold">User Story</th>
+                            <th class="py-3 px-4 font-semibold w-20 text-center">SP</th>
+                            <th class="py-3 px-4 font-semibold w-1/3">Tasks</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                          ${epic.stories.map(st => `
+                            <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors">
+                              <td class="py-3 px-4 font-mono font-bold text-xs text-brand-600 dark:text-brand-400 whitespace-nowrap">${st.id}</td>
+                              <td class="py-3 px-4 text-slate-800 dark:text-slate-200 font-medium">${st.story}</td>
+                              <td class="py-3 px-4 text-center">
+                                <span class="inline-flex items-center justify-center w-7 h-6 rounded-lg font-mono font-bold text-xs border ${getSpBadgeClass(st.sp)}">${st.sp}</span>
+                              </td>
+                              <td class="py-3 px-4 text-slate-600 dark:text-slate-400">${st.tasks}</td>
+                            </tr>
+                          `).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+
+              <!-- Deliverables & Acceptance Criteria Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <!-- Deliverables -->
+                <div class="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-900/50">
+                  <p class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-2.5 flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    <span>Deliverables:</span>
+                  </p>
+                  <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                    ${phase.deliverables.map(d => `
+                      <li class="flex items-start gap-2">
+                        <span class="text-amber-600 dark:text-amber-400 font-bold">-</span>
+                        <span>${d}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <!-- Acceptance Criteria -->
+                <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/50">
+                  <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2.5 flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Acceptance Criteria:</span>
+                  </p>
+                  ${phase.acceptanceCriteria.length === 1
+                    ? `<p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${phase.acceptanceCriteria[0]}</p>`
+                    : `<ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        ${phase.acceptanceCriteria.map(ac => `
+                          <li class="flex items-start gap-2">
+                            <span class="text-emerald-600 dark:text-emerald-400 font-bold">-</span>
+                            <span>${ac}</span>
+                          </li>
+                        `).join('')}
+                      </ul>`
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+      noResults.classList.toggle('hidden', totalVisiblePhases > 0);
+    }
+
+    // 3. Render Section 4, 5, 6, 9 Tables
+    function renderTables() {
+      // Section 4: Epic Summary
+      document.getElementById('epic-summary-tbody').innerHTML = epicSummaryData.map(row => `
+        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 font-mono font-bold text-xs text-brand-600 dark:text-brand-400">${row.epic}</td>
+          <td class="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-medium">${row.content}</td>
+          <td class="py-2.5 px-4 text-right font-mono font-semibold text-slate-800 dark:text-slate-200">${row.sp}</td>
+        </tr>
+      `).join('');
+
+      // Section 5: Sprint Plan
+      document.getElementById('sprint-plan-tbody').innerHTML = sprintPlanData.map(row => `
+        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+          <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">${row.sprint}</td>
+          <td class="py-3 px-4 text-slate-700 dark:text-slate-300">${row.scope}</td>
+          <td class="py-3 px-4 text-right">
+            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg font-mono font-bold text-xs bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">${row.sp}</span>
+          </td>
+        </tr>
+      `).join('');
+
+      // Section 6: Approval Matrix
+      document.getElementById('approval-matrix-tbody').innerHTML = approvalMatrixData.map(row => `
+        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+          <td class="py-3 px-5 font-semibold text-slate-900 dark:text-white">${row.stage}</td>
+          <td class="py-3 px-5 text-slate-700 dark:text-slate-300">${row.executor}</td>
+          <td class="py-3 px-5">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold ${row.approver.includes('Khách hàng') ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">
+              ${row.approver}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+
+      // Section 9: Project Deliverables
+      document.getElementById('project-deliverables-tbody').innerHTML = projectDeliverablesData.map(row => `
+        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+          <td class="py-3.5 px-5 font-bold text-brand-700 dark:text-brand-400 whitespace-nowrap">${row.group}</td>
+          <td class="py-3.5 px-5 text-slate-700 dark:text-slate-300">${row.deliverables}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ==========================================
+    // INTERACTIONS & EVENT LISTENERS
+    // ==========================================
+
+    // Accordion Toggle
+    window.togglePhase = function(id) {
+      const body = document.getElementById(`body-phase-${id}`);
+      const chevron = document.getElementById(`chevron-phase-${id}`);
+      if (!body) return;
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      chevron.classList.toggle('rotate-180', isHidden);
+    };
+
+    // Expand / Collapse All
+    document.getElementById('expand-all-btn').addEventListener('click', () => {
+      document.querySelectorAll('.phase-body').forEach(el => el.classList.remove('hidden'));
+      document.querySelectorAll('[id^="chevron-phase-"]').forEach(el => el.classList.add('rotate-180'));
+    });
+
+    document.getElementById('collapse-all-btn').addEventListener('click', () => {
+      document.querySelectorAll('.phase-body').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('[id^="chevron-phase-"]').forEach(el => el.classList.remove('rotate-180'));
+    });
+
+    // Search & Phase Filter State
+    let currentSearch = '';
+    let currentPhase = 'all';
+
+    function handleSearchInput(val) {
+      currentSearch = val;
+      document.getElementById('global-search').value = val;
+      document.getElementById('mobile-search').value = val;
+      renderPhases(currentSearch, currentPhase);
+    }
+
+    document.getElementById('global-search').addEventListener('input', (e) => handleSearchInput(e.target.value));
+    document.getElementById('mobile-search').addEventListener('input', (e) => handleSearchInput(e.target.value));
+
+    document.getElementById('reset-search-btn').addEventListener('click', () => {
+      currentSearch = '';
+      currentPhase = 'all';
+      document.getElementById('global-search').value = '';
+      document.getElementById('mobile-search').value = '';
+      updatePhasePills('all');
+      renderPhases('', 'all');
+    });
+
+    function updatePhasePills(activePhase) {
+      document.querySelectorAll('.phase-pill').forEach(btn => {
+        const isTarget = btn.getAttribute('data-phase') === activePhase;
+        if (isTarget) {
+          btn.className = 'phase-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white whitespace-nowrap transition';
+        } else {
+          btn.className = 'phase-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 whitespace-nowrap transition';
+        }
+      });
+    }
+
+    document.getElementById('phase-filter-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.phase-pill');
+      if (!btn) return;
+      currentPhase = btn.getAttribute('data-phase');
+      updatePhasePills(currentPhase);
+      renderPhases(currentSearch, currentPhase);
+    });
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Copy Jira Template (Sử dụng document.execCommand('copy') an toàn trong iframe)
+    document.getElementById('copy-jira-btn').addEventListener('click', () => {
+      const templateText = `Story ID: US-019
+Epic: E05 – High-fidelity UI Design
+Story: Thiết kế giao diện Homepage
+User Story:
+Là một khách hàng tiềm năng, tôi muốn hiểu doanh nghiệp cung cấp dịch vụ gì ngay khi truy cập trang chủ, để quyết định có tiếp tục tìm hiểu hoặc liên hệ hay không.
+Priority: Must Have
+Story Point: 8
+Dependencies: Approved Wireframe, Design System, Brand Guidelines.
+Tasks:
+- Thiết kế Hero Banner.
+- Thiết kế khu vực giới thiệu.
+- Thiết kế danh sách dịch vụ.
+- Thiết kế portfolio và testimonials.
+- Thiết kế CTA.
+- Thiết kế phiên bản mobile.
+- Review và bàn giao developer.
+Deliverables:
+- Homepage Desktop UI.
+- Homepage Mobile UI.
+- Interactive Prototype.
+- Component Specifications.
+Acceptance Criteria:
+- Thông điệp chính hiển thị rõ ở Hero.
+- CTA dễ nhận biết.
+- Các section đúng wireframe đã duyệt.
+- Responsive theo breakpoint quy định.
+- Sử dụng đúng Design System.
+- Được khách hàng phê duyệt.
+Definition of Done:
+Thiết kế hoàn chỉnh, đã review, được duyệt và sẵn sàng chuyển sang Development.`;
+
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = templateText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Đã sao chép mẫu User Story US-019 vào clipboard!');
+      } catch (err) {
+        showToast('Không thể sao chép tự động, vui lòng bôi đen văn bản.');
+      }
+    });
+
+    // Dark Mode Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Mobile Navigation Drawer
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const closeMobileMenu = document.getElementById('close-mobile-menu');
+    const desktopNavLinks = document.getElementById('desktop-nav-links');
+    const mobileNavLinks = document.getElementById('mobile-nav-links');
+
+    // Clone desktop nav links into mobile drawer
+    mobileNavLinks.innerHTML = desktopNavLinks.innerHTML;
+
+    function openDrawer() {
+      mobileDrawer.classList.remove('hidden');
+    }
+    function closeDrawer() {
+      mobileDrawer.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', openDrawer);
+    mobileBackdrop.addEventListener('click', closeDrawer);
+    closeMobileMenu.addEventListener('click', closeDrawer);
+    mobileNavLinks.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') closeDrawer();
+    });
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLifecycle();
+      renderPhases();
+      renderTables();
+    });
+  </script>
+</body>
+</html>
