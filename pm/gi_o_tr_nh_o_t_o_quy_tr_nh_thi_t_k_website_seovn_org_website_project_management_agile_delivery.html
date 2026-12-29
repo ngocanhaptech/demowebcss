@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giáo trình đào tạo quy trình thiết kế website SEOvn.org - Website Project Management & Agile Delivery</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
+      .qa-answer { display: block !important; }
+      section { break-inside: avoid-page; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.65); }
+    mark.search-hl {
+      background-color: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-600 selection:text-white transition-colors duration-200">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Đã lưu tiến độ học tập!</span>
+    </div>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Mobile Drawer Btn + Course Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Mở mục lục giáo trình" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-500 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">SEOvn.org Academy</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">4 Tuần • 8 Buổi • 32–40h</span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 dark:text-white truncate">Website Project Management & Agile Delivery</p>
+        </div>
+      </div>
+
+      <!-- Right: Search, Progress Pill, Theme & Print -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Desktop Search -->
+        <div class="relative hidden md:block w-52 lg:w-64">
+          <input id="global-search" type="text" placeholder="Tìm từ khóa giáo trình..." class="w-full pl-9 pr-7 py-1.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <button id="clear-search-desktop" type="button" class="hidden absolute right-2 top-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold px-1">✕</button>
+        </div>
+
+        <!-- Checklist Progress Badge -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-xs font-semibold" title="Tiến độ hoàn thành Checklist thực hành & sản phẩm cuối khóa">
+          <span class="text-slate-500 dark:text-slate-400">Tiến độ:</span>
+          <span id="header-progress-text" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">0/21</span>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" type="button" title="Chuyển chế độ Sáng/Tối" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+
+        <!-- Print / Export PDF -->
+        <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span class="hidden sm:inline">In / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Filter Bar (Weeks & Sections) -->
+    <div class="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-900/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 overflow-x-auto">
+        <div class="flex items-center gap-1.5 shrink-0" id="week-filter-bar">
+          <button data-filter="all" class="filter-btn active px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white transition">Tất cả nội dung</button>
+          <button data-filter="week1" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition">Tuần 1</button>
+          <button data-filter="week2" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition">Tuần 2</button>
+          <button data-filter="week3" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition">Tuần 3</button>
+          <button data-filter="week4" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition">Tuần 4</button>
+          <button data-filter="eval" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition">Đánh giá & Phạm vi</button>
+        </div>
+        <span id="search-status-badge" class="hidden text-xs font-medium text-amber-700 dark:text-amber-300 shrink-0"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden no-print">
+    <div id="mobile-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+    <aside class="fixed inset-y-0 left-0 w-76 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-5 overflow-y-auto">
+      <div class="flex items-center justify-between mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">SEOvn.org</span>
+          <p class="font-bold text-slate-900 dark:text-white text-sm">Mục lục giáo trình</p>
+        </div>
+        <button id="close-mobile-menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav id="mobile-nav-container" class="space-y-1 text-sm"></nav>
+    </aside>
+  </div>
+
+  <!-- Main Content Layout -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col lg:flex-row gap-8 items-start">
+
+      <!-- Left Sticky Sidebar Navigation -->
+      <aside class="hidden lg:block w-72 shrink-0 sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-1 no-print">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">Cấu trúc giáo trình</p>
+            <nav id="desktop-nav-container" class="space-y-1 text-sm">
+              <a href="#intro" data-target="intro" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">Giới thiệu khóa học</a>
+              <a href="#sec-1" data-target="sec-1" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">I. Thông tin khóa đào tạo</a>
+              <a href="#sec-2" data-target="sec-2" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">II. Tuần 1 — Nền tảng Agile</a>
+              <div class="pl-4 ml-3 border-l-2 border-slate-100 dark:border-slate-800 space-y-0.5 text-xs">
+                <a href="#buoi-1" data-target="buoi-1" class="toc-link block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600">Buổi 1. Vòng đời & 6 cấp độ</a>
+              </div>
+              <a href="#sec-3" data-target="sec-3" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">III. Tuần 2 — Backlog & Ước lượng</a>
+              <div class="pl-4 ml-3 border-l-2 border-slate-100 dark:border-slate-800 space-y-0.5 text-xs">
+                <a href="#buoi-2" data-target="buoi-2" class="toc-link block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600">Buổi 2. User Story & INVEST</a>
+                <a href="#buoi-3" data-target="buoi-3" class="toc-link block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600">Buổi 3. AC, DoR/DoD & SP</a>
+              </div>
+              <a href="#sec-4" data-target="sec-4" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">IV. Tuần 3 — Sprint & Rủi ro</a>
+              <div class="pl-4 ml-3 border-l-2 border-slate-100 dark:border-slate-800 space-y-0.5 text-xs">
+                <a href="#buoi-4" data-target="buoi-4" class="toc-link block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600">Buổi 4. Lập Sprint Plan (8 Sprint)</a>
+                <a href="#buoi-5" data-target="buoi-5" class="toc-link block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600">Buổi 5. Xử lý 3 tình huống</a>
+                <a href="#buoi-6" data-target="buoi-6" class="toc-link block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600">Buổi 6. Ma trận RACI</a>
+              </div>
+              <a href="#sec-5" data-target="sec-5" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">V. Tuần 4 — Diễn tập & Bảo vệ</a>
+              <div class="pl-4 ml-3 border-l-2 border-slate-100 dark:border-slate-800 space-y-0.5 text-xs">
+                <a href="#buoi-7" data-target="buoi-7" class="toc-link block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600">Buổi 7. Chạy thử & Handover</a>
+                <a href="#buoi-8" data-target="buoi-8" class="toc-link block py-1 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-brand-600">Buổi 8. Thuyết trình & 8 Q&A</a>
+              </div>
+              <a href="#sec-6" data-target="sec-6" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">VI. Phân biệt phạm vi vai trò</a>
+              <a href="#sec-7" data-target="sec-7" class="toc-link block px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">VII. Tiêu chí đánh giá cuối khóa</a>
+            </nav>
+          </div>
+
+          <!-- Progress Card in Sidebar -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-700 dark:text-slate-200">Tiến độ Checklist</span>
+              <span id="sidebar-progress-pct" class="font-mono text-brand-600 dark:text-brand-400 font-bold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-brand-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">Đánh dấu các mục Handover (Buổi 7) và Bộ sản phẩm cuối khóa (Mục VII).</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Curriculum Content -->
+      <main class="flex-1 min-w-0 space-y-12" id="curriculum-root">
+
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden no-print">
+          <div class="relative">
+            <input id="mobile-search" type="text" placeholder="Tìm từ khóa trong giáo trình..." class="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 outline-none focus:border-brand-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- HERO / INTRO -->
+        <section id="intro" data-group="all" class="curriculum-section scroll-mt-32 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 right-0 -mt-16 -mr-16 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 border border-brand-200 dark:border-brand-800">Giáo trình đào tạo thực chiến</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">30% Lý thuyết – 70% Thực hành</span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Dự án mẫu: SEOvn.org</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-5">
+              Giáo trình đào tạo quy trình thiết kế website SEOvn.org
+            </h1>
+
+            <div class="space-y-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              <p>Dựa trên khung đào tạo 4 tuần bạn vừa đưa ra, tôi sẽ triển khai thành giáo trình học và thực hành từng bước, sử dụng một dự án website doanh nghiệp giả lập xuyên suốt khóa học.</p>
+              <p class="p-4 rounded-2xl bg-brand-50/70 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900/60 text-slate-800 dark:text-slate-200 text-sm sm:text-base font-medium">
+                Mục tiêu cuối cùng không chỉ là hiểu quy trình, mà còn có khả năng tự lập kế hoạch, quản lý backlog, điều hành Sprint, kiểm soát chất lượng và bảo vệ phương án triển khai website trước khách hàng hoặc quản lý.
+              </p>
+            </div>
+
+            <!-- Quick Overview Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Thời lượng đào tạo</p>
+                <p class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">4 tuần (32–40h)</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Backlog mẫu</p>
+                <p class="text-lg sm:text-xl font-extrabold text-brand-600 dark:text-brand-400 mt-0.5">12 Epic • 63 Story</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Quy mô Story Point</p>
+                <p class="text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">251 + 23 = 274 SP</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Triển khai dự án mẫu</p>
+                <p class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">16 tuần (8 Sprint)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION I: THÔNG TIN KHÓA ĐÀO TẠO -->
+        <section id="sec-1" data-group="all" class="curriculum-section scroll-mt-32 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-brand-600 text-white font-mono font-bold text-sm">I</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">I. Thông tin khóa đào tạo</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Bảng Thông tin khóa học -->
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <th class="py-3.5 px-5 font-semibold w-1/3">Nội dung</th>
+                      <th class="py-3.5 px-5 font-semibold">Quy định</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="py-3 px-5 font-semibold text-slate-700 dark:text-slate-300">Tên khóa học</td><td class="py-3 px-5 font-bold text-brand-600 dark:text-brand-400">Website Project Management & Agile Delivery</td></tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="py-3 px-5 font-semibold text-slate-700 dark:text-slate-300">Thời lượng</td><td class="py-3 px-5 text-slate-800 dark:text-slate-200">4 tuần</td></tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="py-3 px-5 font-semibold text-slate-700 dark:text-slate-300">Thời gian học</td><td class="py-3 px-5 text-slate-800 dark:text-slate-200">8–10 giờ/tuần</td></tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="py-3 px-5 font-semibold text-slate-700 dark:text-slate-300">Tổng thời lượng</td><td class="py-3 px-5 text-slate-800 dark:text-slate-200">32–40 giờ</td></tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="py-3 px-5 font-semibold text-slate-700 dark:text-slate-300">Phương pháp</td><td class="py-3 px-5 text-slate-800 dark:text-slate-200">30% lý thuyết – 70% thực hành</td></tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="py-3 px-5 font-semibold text-slate-700 dark:text-slate-300">Công cụ</td><td class="py-3 px-5 text-slate-800 dark:text-slate-200">Figma, Jira/ClickUp/Notion, WordPress, Git</td></tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="py-3 px-5 font-semibold text-slate-700 dark:text-slate-300">Dự án thực hành</td><td class="py-3 px-5 text-slate-800 dark:text-slate-200 font-medium">Website doanh nghiệp SEOvn.org giả lập</td></tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="py-3 px-5 font-semibold text-slate-700 dark:text-slate-300">Đầu ra</td><td class="py-3 px-5 text-slate-800 dark:text-slate-200">Backlog, Sprint Plan, Prototype, QA, Handover</td></tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"><td class="py-3 px-5 font-semibold text-slate-700 dark:text-slate-300">Hình thức đánh giá</td><td class="py-3 px-5 text-slate-800 dark:text-slate-200">Thực hành, thuyết trình và phản biện</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Phân biệt hai loại thời gian -->
+            <div class="bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border border-amber-200 dark:border-amber-900/60 p-6 flex flex-col justify-between">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-xs font-bold mb-4">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Lưu ý quan trọng</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">Phân biệt hai loại thời gian:</h3>
+                <ul class="space-y-4 text-sm text-slate-700 dark:text-slate-300">
+                  <li class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/70 dark:border-amber-800/60">
+                    <span class="font-bold text-brand-600 dark:text-brand-400 block mb-1">- 4 tuần:</span>
+                    thời gian đào tạo để hiểu và thực hành quy trình.
+                  </li>
+                  <li class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/70 dark:border-amber-800/60">
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">- 16 tuần:</span>
+                    kế hoạch triển khai dự án mẫu theo 8 Sprint, mỗi Sprint 2 tuần.
+                  </li>
+                </ul>
+              </div>
+              <p class="mt-4 pt-4 border-t border-amber-200/70 dark:border-amber-800/60 text-sm font-semibold text-amber-900 dark:text-amber-200">
+                Hai con số này phục vụ hai mục đích khác nhau.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION II: TUẦN 1 — NỀN TẢNG AGILE & PHÂN RÃ DỰ ÁN -->
+        <section id="sec-2" data-group="week1" class="curriculum-section scroll-mt-32 space-y-6">
+          <div class="bg-gradient-to-r from-brand-600 to-indigo-600 rounded-2xl p-6 text-white shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-100 mb-1">
+              <span>Phần II • Học phần 1</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">II. Tuần 1 — Nền tảng Agile & phân rã dự án</h2>
+            <p class="text-sm sm:text-base text-brand-100 mt-1.5"><strong>Mục tiêu:</strong> Hiểu bản chất quản lý dự án website và phân biệt chính xác các cấp độ công việc.</p>
+          </div>
+
+          <!-- Buổi 1 -->
+          <div id="buoi-1" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-mono text-xs font-bold">Tuần 1 • Buổi 1</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">Buổi 1. Hiểu vòng đời dự án website</h3>
+            </div>
+
+            <!-- Bước 1 -->
+            <div class="space-y-4">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-slate-900 dark:bg-brand-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                <span>Bước 1. Phân biệt thiết kế website và triển khai dự án website</span>
+              </h4>
+              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">Thiết kế website không chỉ là vẽ giao diện trên Figma. Một dự án hoàn chỉnh cần đi qua các giai đoạn:</p>
+
+              <!-- 9 Stages Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Discovery – Thu thập yêu cầu</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Planning – Lập kế hoạch</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">UX – Thiết kế trải nghiệm</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">UI – Thiết kế giao diện</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">5</span>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Development – Lập trình</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">6</span>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Content & SEO – Nội dung</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">7</span>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">QA & UAT – Kiểm thử</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">8</span>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Deployment – Triển khai</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">9</span>
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Maintenance – Bảo trì</span>
+                </div>
+              </div>
+
+              <!-- Ví dụ -->
+              <div class="p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200/80 dark:border-rose-900/50 space-y-2.5 text-sm">
+                <p class="font-bold text-rose-800 dark:text-rose-300">Ví dụ: Khách hàng yêu cầu thiết kế website công ty với 10 trang.</p>
+                <p class="text-slate-700 dark:text-slate-300">Nếu chỉ nhận yêu cầu và bắt đầu thiết kế Homepage ngay, team có thể gặp các vấn đề:</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-700 dark:text-slate-300 pl-1">
+                  <li>- Không biết mục tiêu chuyển đổi.</li>
+                  <li>- Không biết khách hàng mục tiêu là ai.</li>
+                  <li>- Thiếu nội dung.</li>
+                  <li>- Thiết kế không phù hợp với CMS.</li>
+                  <li>- Không xác định được chức năng.</li>
+                  <li>- Phát sinh nhiều lần chỉnh sửa.</li>
+                </ul>
+                <p class="font-semibold text-slate-900 dark:text-white pt-1">Vì vậy, quy trình cần bắt đầu từ Discovery.</p>
+              </div>
+            </div>
+
+            <!-- Bước 2 -->
+            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-slate-900 dark:bg-brand-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+                <span>Bước 2. Hiểu Agile và Scrum</span>
+              </h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-900/60">
+                  <p class="font-bold text-sky-800 dark:text-sky-300 mb-1">Agile</p>
+                  <p class="text-slate-700 dark:text-slate-300">Agile là tư duy phát triển sản phẩm theo hướng linh hoạt, nhận phản hồi sớm và cải tiến liên tục.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/60">
+                  <p class="font-bold text-indigo-800 dark:text-indigo-300 mb-1">Scrum</p>
+                  <p class="text-slate-700 dark:text-slate-300">Scrum là một framework giúp tổ chức công việc theo chu kỳ ngắn gọi là Sprint.</p>
+                </div>
+              </div>
+
+              <p class="font-semibold text-sm text-slate-900 dark:text-white">Ba vai trò trong Scrum:</p>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <th class="py-3 px-4 font-semibold w-1/3">Vai trò</th>
+                      <th class="py-3 px-4 font-semibold">Trách nhiệm</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr><td class="py-3 px-4 font-bold text-brand-600 dark:text-brand-400">Product Owner</td><td class="py-3 px-4 text-slate-700 dark:text-slate-300">Quản lý giá trị sản phẩm và ưu tiên Product Backlog</td></tr>
+                    <tr><td class="py-3 px-4 font-bold text-indigo-600 dark:text-indigo-400">Scrum Master</td><td class="py-3 px-4 text-slate-700 dark:text-slate-300">Hỗ trợ Scrum Team vận hành hiệu quả, xử lý trở ngại</td></tr>
+                    <tr><td class="py-3 px-4 font-bold text-emerald-600 dark:text-emerald-400">Developers</td><td class="py-3 px-4 text-slate-700 dark:text-slate-300">Tạo ra sản phẩm hoàn chỉnh, bao gồm cả design, code và testing</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                Trong Agency nhỏ, một người có thể đảm nhiệm nhiều vai trò. Tuy nhiên, không nên nhầm lẫn chức danh PM với Scrum Master hoặc Product Owner.
+              </p>
+            </div>
+
+            <!-- Bước 3 -->
+            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-slate-900 dark:bg-brand-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                <span>Bước 3. Phân biệt 6 cấp độ quản lý công việc</span>
+              </h4>
+
+              <!-- Visual Hierarchy Tree Diagram -->
+              <div class="p-5 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto border border-slate-800">
+                <div class="space-y-2 min-w-[300px]">
+                  <div class="flex items-center gap-2 text-brand-400 font-bold">
+                    <span class="px-2 py-0.5 rounded bg-brand-950 border border-brand-700">Phase</span>
+                    <span>Phase 04 – UI Design</span>
+                  </div>
+                  <div class="pl-5 border-l border-slate-700 ml-3 space-y-2">
+                    <div class="flex items-center gap-2 text-indigo-300 font-semibold">
+                      <span>└──</span>
+                      <span class="px-2 py-0.5 rounded bg-indigo-950 border border-indigo-700">Epic</span>
+                      <span>Epic E05 – High-fidelity UI</span>
+                    </div>
+                    <div class="pl-6 border-l border-slate-700 ml-3 space-y-2">
+                      <div class="flex items-center gap-2 text-sky-300 font-semibold">
+                        <span>└──</span>
+                        <span class="px-2 py-0.5 rounded bg-sky-950 border border-sky-700">Story</span>
+                        <span>Story US-019 – Homepage Design</span>
+                      </div>
+                      <div class="pl-6 border-l border-slate-700 ml-3 space-y-2">
+                        <div class="space-y-1.5">
+                          <div class="flex items-center gap-2 text-teal-300">
+                            <span>├──</span>
+                            <span class="px-2 py-0.5 rounded bg-teal-950 border border-teal-700">Task</span>
+                            <span>Task 01 – Thiết kế Hero Banner</span>
+                          </div>
+                          <div class="pl-8 flex items-center gap-2 text-slate-300">
+                            <span>└──</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-600">Sub-task</span>
+                            <span>Sub-task – Thiết lập heading, CTA, background</span>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-teal-300">
+                          <span>├──</span>
+                          <span class="px-2 py-0.5 rounded bg-teal-950 border border-teal-700">Task</span>
+                          <span>Task 02 – Thiết kế Services Section</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-teal-300">
+                          <span>├──</span>
+                          <span class="px-2 py-0.5 rounded bg-teal-950 border border-teal-700">Task</span>
+                          <span>Task 03 – Thiết kế Mobile</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-amber-300 font-semibold pt-1">
+                          <span>└──</span>
+                          <span class="px-2 py-0.5 rounded bg-amber-950 border border-amber-700">Deliverable</span>
+                          <span>Deliverable: Homepage UI trên Figma</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bảng 6 cấp độ -->
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <th class="py-3 px-4 font-semibold w-1/3">Cấp độ</th>
+                      <th class="py-3 px-4 font-semibold">Câu hỏi cần trả lời</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Phase</td><td class="py-2.5 px-4 text-slate-700 dark:text-slate-300">Đang ở giai đoạn nào?</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400">Epic</td><td class="py-2.5 px-4 text-slate-700 dark:text-slate-300">Đang giải quyết nhóm vấn đề lớn nào?</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">Story</td><td class="py-2.5 px-4 text-slate-700 dark:text-slate-300">Người dùng nhận được giá trị gì?</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-teal-600 dark:text-teal-400">Task</td><td class="py-2.5 px-4 text-slate-700 dark:text-slate-300">Cần thực hiện công việc gì?</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-slate-700 dark:text-slate-200">Sub-task</td><td class="py-2.5 px-4 text-slate-700 dark:text-slate-300">Cần làm những thao tác chi tiết nào?</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-amber-600 dark:text-amber-400">Deliverable</td><td class="py-2.5 px-4 text-slate-700 dark:text-slate-300">Kết quả đầu ra là gì?</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                <strong>Lưu ý:</strong> Phase, Epic, Task và Sub-task là cấu trúc quản lý bổ sung; không phải tất cả đều là thành phần chính thức của Scrum.
+              </p>
+            </div>
+
+            <!-- Bước 4 -->
+            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-slate-900 dark:bg-brand-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+                <span>Bước 4. Thực hành phân rã dự án</span>
+              </h4>
+              <p class="text-sm font-semibold text-brand-600 dark:text-brand-400">Bài tập: Phân rã chức năng liên hệ khách hàng.</p>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <th class="py-3 px-4 font-semibold w-1/3">Cấp độ</th>
+                      <th class="py-3 px-4 font-semibold">Ví dụ</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr><td class="py-2.5 px-4 font-semibold">Phase</td><td class="py-2.5 px-4">Development</td></tr>
+                    <tr><td class="py-2.5 px-4 font-semibold">Epic</td><td class="py-2.5 px-4">E08 – Functional Development</td></tr>
+                    <tr><td class="py-2.5 px-4 font-semibold">Story</td><td class="py-2.5 px-4">US-038 – Người dùng gửi yêu cầu liên hệ</td></tr>
+                    <tr><td class="py-2.5 px-4 font-semibold">Task 1</td><td class="py-2.5 px-4">Xây dựng giao diện form</td></tr>
+                    <tr><td class="py-2.5 px-4 font-semibold">Task 2</td><td class="py-2.5 px-4">Validate dữ liệu</td></tr>
+                    <tr><td class="py-2.5 px-4 font-semibold">Task 3</td><td class="py-2.5 px-4">Cấu hình gửi email</td></tr>
+                    <tr><td class="py-2.5 px-4 font-semibold">Sub-task</td><td class="py-2.5 px-4">Kiểm tra định dạng email</td></tr>
+                    <tr><td class="py-2.5 px-4 font-semibold text-emerald-600 dark:text-emerald-400">Deliverable</td><td class="py-2.5 px-4 font-medium text-emerald-700 dark:text-emerald-300">Contact Form hoạt động trên staging</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Đầu ra tuần 1 -->
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60">
+              <h4 class="font-bold text-emerald-800 dark:text-emerald-300 text-sm uppercase tracking-wider mb-2.5">Đầu ra tuần 1</h4>
+              <ul class="space-y-1.5 text-sm text-slate-800 dark:text-slate-200">
+                <li>- Sơ đồ vòng đời dự án website.</li>
+                <li>- Slide phân biệt 6 cấp độ công việc.</li>
+                <li>- Bảng phân rã ít nhất 3 chức năng website.</li>
+                <li>- Bảng quy ước Story Point.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION III: TUẦN 2 — PRODUCT BACKLOG & ƯỚC LƯỢNG -->
+        <section id="sec-3" data-group="week2" class="curriculum-section scroll-mt-32 space-y-6">
+          <div class="bg-gradient-to-r from-indigo-600 to-sky-600 rounded-2xl p-6 text-white shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-100 mb-1">
+              <span>Phần III • Học phần 2</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">III. Tuần 2 — Product Backlog & ước lượng</h2>
+            <p class="text-sm sm:text-base text-indigo-100 mt-1.5"><strong>Mục tiêu:</strong> Biết cách chuyển yêu cầu khách hàng thành backlog có thể thực hiện và kiểm thử.</p>
+          </div>
+
+          <!-- Buổi 2 -->
+          <div id="buoi-2" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold">Tuần 2 • Buổi 2</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">Buổi 2. Thu thập và chuyển đổi yêu cầu</h3>
+            </div>
+
+            <!-- Bước 1 -->
+            <div class="space-y-3">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 1. Phân biệt yêu cầu thô và yêu cầu có thể thực hiện</h4>
+              <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-l-4 border-amber-500 text-sm">
+                <p class="font-semibold text-slate-700 dark:text-slate-300">Ví dụ khách hàng nói:</p>
+                <p class="italic text-slate-900 dark:text-white mt-1">Tôi muốn website đẹp, hiện đại, chuyên nghiệp và có khả năng thu hút khách hàng.</p>
+                <p class="text-amber-700 dark:text-amber-300 font-medium mt-2">Đây chưa phải yêu cầu đủ rõ để giao cho designer hoặc developer.</p>
+              </div>
+              <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Cần đặt các câu hỏi:</p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700 dark:text-slate-300">
+                <li class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50">- Website phục vụ nhóm khách hàng nào?</li>
+                <li class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50">- Mục tiêu chính là bán hàng hay thu thập lead?</li>
+                <li class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50">- Người dùng cần thực hiện hành động gì?</li>
+                <li class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50">- Cần quản lý nội dung nào trong CMS?</li>
+                <li class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50">- Cần tích hợp những hệ thống nào?</li>
+                <li class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50">- Tiêu chí nào xác nhận website đạt yêu cầu?</li>
+              </ul>
+            </div>
+
+            <!-- Bước 2 -->
+            <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 2. Viết User Story theo cấu trúc chuẩn</h4>
+              <div class="p-4 rounded-xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-sm">
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">Công thức:</p>
+                <p class="font-bold text-slate-900 dark:text-white text-base">Là một [đối tượng], tôi muốn [nhu cầu], để [giá trị nhận được].</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-900/50">
+                  <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Ví dụ chưa tốt:</span>
+                  <p class="font-semibold text-slate-800 dark:text-slate-200 mt-1">Thiết kế trang chủ.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/50">
+                  <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Ví dụ tốt hơn:</span>
+                  <p class="font-semibold text-slate-800 dark:text-slate-200 mt-1">Là một khách hàng tiềm năng, tôi muốn hiểu các dịch vụ chính ngay tại trang chủ, để lựa chọn dịch vụ phù hợp và liên hệ doanh nghiệp.</p>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400">User Story tập trung vào giá trị, còn “thiết kế trang chủ” là công việc thực hiện.</p>
+            </div>
+
+            <!-- Bước 3 -->
+            <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 3. Kiểm tra User Story theo INVEST</h4>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <th class="py-3 px-4 font-semibold w-1/3">Tiêu chí</th>
+                      <th class="py-3 px-4 font-semibold">Ý nghĩa</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Independent</td><td class="py-2.5 px-4">Tương đối độc lập</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Negotiable</td><td class="py-2.5 px-4">Có thể trao đổi và điều chỉnh</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Valuable</td><td class="py-2.5 px-4">Mang lại giá trị</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Estimable</td><td class="py-2.5 px-4">Có thể ước lượng</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Small</td><td class="py-2.5 px-4">Đủ nhỏ để hoàn thành trong Sprint</td></tr>
+                    <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Testable</td><td class="py-2.5 px-4">Có thể kiểm thử</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                Nếu một Story có 21 SP và chứa thiết kế, lập trình, SEO, QA cho toàn bộ website, cần cân nhắc chia nhỏ.
+              </p>
+            </div>
+          </div>
+
+          <!-- Buổi 3 -->
+          <div id="buoi-3" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold">Tuần 2 • Buổi 3</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">Buổi 3. Acceptance Criteria, DoR và DoD</h3>
+            </div>
+
+            <!-- Bước 4 -->
+            <div class="space-y-3">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 4. Viết Acceptance Criteria</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">Sử dụng mô hình <strong>Given – When – Then</strong>. Ví dụ: <strong>US-038 – Gửi form liên hệ</strong></p>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <th class="py-3 px-4 font-semibold w-1/4">Thành phần</th>
+                      <th class="py-3 px-4 font-semibold">Nội dung</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-sky-600 dark:text-sky-400">Given</td><td class="py-2.5 px-4">Người dùng đang ở trang liên hệ</td></tr>
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">When</td><td class="py-2.5 px-4">Nhập đầy đủ dữ liệu hợp lệ và nhấn gửi</td></tr>
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">Then</td><td class="py-2.5 px-4">Hiển thị thông báo gửi thành công và yêu cầu được ghi nhận</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-sm space-y-1.5">
+                <p class="font-semibold text-slate-800 dark:text-slate-200">Các tiêu chí bổ sung:</p>
+                <ul class="space-y-1 text-slate-700 dark:text-slate-300">
+                  <li>- Email sai định dạng phải có thông báo lỗi.</li>
+                  <li>- Trường bắt buộc không được để trống.</li>
+                  <li>- Không gửi trùng khi người dùng nhấn liên tục.</li>
+                  <li>- Quản trị viên nhận được thông tin hợp lệ.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Bước 5 -->
+            <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 5. Thiết lập cổng kiểm soát chất lượng</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+                <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
+                  <p class="font-bold text-sky-800 dark:text-sky-300 text-xs">1. DoR – Trước khi bắt đầu</p>
+                  <p class="text-xs text-slate-700 dark:text-slate-300 mt-1.5">Story có đủ thông tin, dependency và tiêu chí chấp nhận.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
+                  <p class="font-bold text-indigo-800 dark:text-indigo-300 text-xs">2. Implementation – Trong khi thực hiện</p>
+                  <p class="text-xs text-slate-700 dark:text-slate-300 mt-1.5">Designer hoặc developer thực hiện Task.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                  <p class="font-bold text-amber-800 dark:text-amber-300 text-xs">3. Acceptance Criteria – Kiểm tra kết quả</p>
+                  <p class="text-xs text-slate-700 dark:text-slate-300 mt-1.5">Story đáp ứng từng yêu cầu cụ thể.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800">
+                  <p class="font-bold text-teal-800 dark:text-teal-300 text-xs">4. DoD – Trước khi đóng Story</p>
+                  <p class="text-xs text-slate-700 dark:text-slate-300 mt-1.5">Review, test và cập nhật deliverable.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                  <p class="font-bold text-emerald-800 dark:text-emerald-300 text-xs">5. UAT Sign-off – Trước Go-live</p>
+                  <p class="text-xs text-slate-700 dark:text-slate-300 mt-1.5">Khách hàng xác nhận nghiệm thu sản phẩm.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 6 & 7 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <!-- Bước 6 -->
+              <div class="space-y-3">
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 6. Ước lượng Story Point</h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Sử dụng dãy Fibonacci:</p>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                  <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                      <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+                        <th class="py-2.5 px-4 font-semibold">Story Point</th>
+                        <th class="py-2.5 px-4 font-semibold">Độ phức tạp tương đối</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tr><td class="py-2 px-4 font-mono font-bold">1</td><td class="py-2 px-4">Rất đơn giản</td></tr>
+                      <tr><td class="py-2 px-4 font-mono font-bold">2</td><td class="py-2 px-4">Đơn giản</td></tr>
+                      <tr><td class="py-2 px-4 font-mono font-bold">3</td><td class="py-2 px-4">Trung bình</td></tr>
+                      <tr><td class="py-2 px-4 font-mono font-bold">5</td><td class="py-2 px-4">Có nhiều công việc</td></tr>
+                      <tr><td class="py-2 px-4 font-mono font-bold">8</td><td class="py-2 px-4">Phức tạp</td></tr>
+                      <tr><td class="py-2 px-4 font-mono font-bold">13</td><td class="py-2 px-4">Nhiều rủi ro hoặc chưa chắc chắn</td></tr>
+                      <tr><td class="py-2 px-4 font-mono font-bold text-rose-600 dark:text-rose-400">21</td><td class="py-2 px-4 text-rose-600 dark:text-rose-400 font-medium">Nên xem xét chia nhỏ</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs sm:text-sm">
+                  <p class="font-semibold mb-1">Ba yếu tố khi ước lượng:</p>
+                  <ul class="space-y-0.5 text-slate-700 dark:text-slate-300">
+                    <li>- Khối lượng công việc.</li>
+                    <li>- Độ phức tạp.</li>
+                    <li>- Mức độ không chắc chắn và rủi ro.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Bước 7 -->
+              <div class="space-y-3">
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 7. Planning Poker</h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Ví dụ team gồm Designer, Developer và QA cùng ước lượng Story thiết kế trang chủ.</p>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                  <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                      <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+                        <th class="py-2.5 px-4 font-semibold">Thành viên</th>
+                        <th class="py-2.5 px-4 font-semibold">Ước lượng</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tr><td class="py-2.5 px-4 font-medium">Designer</td><td class="py-2.5 px-4 font-mono font-bold">5</td></tr>
+                      <tr><td class="py-2.5 px-4 font-medium">Developer</td><td class="py-2.5 px-4 font-mono font-bold">8</td></tr>
+                      <tr><td class="py-2.5 px-4 font-medium">QA</td><td class="py-2.5 px-4 font-mono font-bold">8</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/50 text-xs sm:text-sm space-y-2 text-slate-700 dark:text-slate-300">
+                  <p>Team cần thảo luận lý do chênh lệch, chẳng hạn trang chủ có nhiều trạng thái tương tác và animation phức tạp. Sau đó cùng thống nhất mức <strong>8 SP</strong>.</p>
+                  <p class="font-bold text-indigo-800 dark:text-indigo-300">Không lấy trung bình một cách máy móc.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 8 & 9 -->
+            <div class="space-y-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="space-y-2">
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 8. Vì sao 274 SP không quy đổi trực tiếp thành giờ?</h4>
+                <p class="text-sm text-slate-700 dark:text-slate-300">274 SP là tổng độ lớn tương đối của backlog mẫu, không phải 274 giờ.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-2 text-xs sm:text-sm">
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">- Story A: <strong>5 SP</strong>, mất <strong>4 giờ</strong>.</div>
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">- Story B: <strong>5 SP</strong>, mất <strong>12 giờ</strong>.</div>
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">- Story C: <strong>8 SP</strong>, mất <strong>10 giờ</strong>.</div>
+                </div>
+                <p class="text-sm text-slate-700 dark:text-slate-300">Thời gian phụ thuộc năng lực team, dependency, độ quen thuộc và rủi ro kỹ thuật. Muốn dự báo thời gian, cần sử dụng <strong>velocity thực tế</strong> của chính team qua các Sprint.</p>
+              </div>
+
+              <div class="space-y-3">
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 9. Xây dựng Product Backlog</h4>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                  <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">- 12 Epic.</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">- 63 User Story.</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">- 274 SP, bao gồm cả bảo trì.</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">- 251 SP trước Go-live.</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Các cột trên Jira/ClickUp/Notion:</p>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                  <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                      <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+                        <th class="py-2.5 px-4 font-semibold w-1/3">Trường</th>
+                        <th class="py-2.5 px-4 font-semibold">Ví dụ</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tr><td class="py-2 px-4 font-semibold">Epic ID</td><td class="py-2 px-4 font-mono">E05</td></tr>
+                      <tr><td class="py-2 px-4 font-semibold">Story ID</td><td class="py-2 px-4 font-mono">US-019</td></tr>
+                      <tr><td class="py-2 px-4 font-semibold">Story Name</td><td class="py-2 px-4">Homepage Design</td></tr>
+                      <tr><td class="py-2 px-4 font-semibold">Priority</td><td class="py-2 px-4">Must Have</td></tr>
+                      <tr><td class="py-2 px-4 font-semibold">Story Point</td><td class="py-2 px-4 font-mono">8</td></tr>
+                      <tr><td class="py-2 px-4 font-semibold">Assignee</td><td class="py-2 px-4">UI Designer</td></tr>
+                      <tr><td class="py-2 px-4 font-semibold">Dependency</td><td class="py-2 px-4">Approved Wireframe</td></tr>
+                      <tr><td class="py-2 px-4 font-semibold">Status</td><td class="py-2 px-4">Ready</td></tr>
+                      <tr><td class="py-2 px-4 font-semibold">Deliverable</td><td class="py-2 px-4">Figma Homepage</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Đầu ra tuần 2 -->
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60">
+              <h4 class="font-bold text-emerald-800 dark:text-emerald-300 text-sm uppercase tracking-wider mb-2.5">Đầu ra tuần 2</h4>
+              <ul class="space-y-1.5 text-sm text-slate-800 dark:text-slate-200">
+                <li>- Product Backlog đầy đủ 12 Epic.</li>
+                <li>- Ít nhất 2 User Story viết chi tiết.</li>
+                <li>- Acceptance Criteria cho từng Story thực hành.</li>
+                <li>- Bảng DoR/DoD.</li>
+                <li>- Sơ đồ dependency giữa UX, UI, CMS, SEO và QA.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION IV: TUẦN 3 — SPRINT PLANNING & VẬN HÀNH DỰ ÁN -->
+        <section id="sec-4" data-group="week3" class="curriculum-section scroll-mt-32 space-y-6">
+          <div class="bg-gradient-to-r from-sky-600 to-teal-600 rounded-2xl p-6 text-white shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-100 mb-1">
+              <span>Phần IV • Học phần 3</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">IV. Tuần 3 — Sprint Planning & vận hành dự án</h2>
+            <p class="text-sm sm:text-base text-sky-100 mt-1.5"><strong>Mục tiêu:</strong> Biết cách lập kế hoạch, theo dõi tiến độ và xử lý các thay đổi trong dự án.</p>
+          </div>
+
+          <!-- Buổi 4 -->
+          <div id="buoi-4" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-mono text-xs font-bold">Tuần 3 • Buổi 4</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">Buổi 4. Lập Sprint Plan</h3>
+            </div>
+
+            <!-- Bước 1 & Bước 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 1. Hiểu 5 sự kiện Scrum</h4>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                  <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                      <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+                        <th class="py-2.5 px-4 font-semibold">Sự kiện</th>
+                        <th class="py-2.5 px-4 font-semibold">Mục đích</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Sprint</td><td class="py-2.5 px-4">Chu kỳ tạo ra kết quả có thể sử dụng</td></tr>
+                      <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Sprint Planning</td><td class="py-2.5 px-4">Xác định mục tiêu và kế hoạch Sprint</td></tr>
+                      <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Daily Scrum</td><td class="py-2.5 px-4">Kiểm tra tiến độ hướng tới Sprint Goal</td></tr>
+                      <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Sprint Review</td><td class="py-2.5 px-4">Xem kết quả và tiếp nhận phản hồi</td></tr>
+                      <tr><td class="py-2.5 px-4 font-bold text-brand-600 dark:text-brand-400">Sprint Retrospective</td><td class="py-2.5 px-4">Cải tiến cách làm việc của team</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 2. Xác định capacity</h4>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm space-y-2.5">
+                  <p>Giả định team có velocity tham khảo <strong>40–45 SP/Sprint</strong>.</p>
+                  <p class="text-slate-600 dark:text-slate-400">Đây là giả định lập kế hoạch ban đầu, không phải cam kết rằng Sprint nào cũng đạt đúng 45 SP.</p>
+                  <p class="font-semibold text-slate-900 dark:text-white pt-1">Cần kiểm tra thêm:</p>
+                  <ul class="space-y-1 text-slate-700 dark:text-slate-300">
+                    <li>- Số thành viên thực tế.</li>
+                    <li>- Ngày nghỉ và thời gian khả dụng.</li>
+                    <li>- Dependency từ khách hàng.</li>
+                    <li>- Công việc phát sinh ngoài dự án.</li>
+                    <li>- Mức độ quen thuộc với công nghệ.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 3: Phân bổ 8 Sprint + Biểu đồ cột -->
+            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 3. Phân bổ 8 Sprint</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">Bảng dưới đây hiệu chỉnh phép phân bổ để tổng điểm khớp với backlog <strong>251 SP trước Go-live</strong>.</p>
+
+              <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                <!-- Bảng 8 Sprint -->
+                <div class="xl:col-span-7 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                  <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                      <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+                        <th class="py-3 px-4 font-semibold">Sprint</th>
+                        <th class="py-3 px-4 font-semibold">Epic thực hiện</th>
+                        <th class="py-3 px-4 font-semibold text-center">SP</th>
+                        <th class="py-3 px-4 font-semibold">Mục tiêu</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tr><td class="py-2.5 px-4 font-mono font-bold">S1</td><td class="py-2.5 px-4">E01 + E02</td><td class="py-2.5 px-4 text-center font-mono font-bold">35</td><td class="py-2.5 px-4">Chốt yêu cầu và kiến trúc</td></tr>
+                      <tr><td class="py-2.5 px-4 font-mono font-bold">S2</td><td class="py-2.5 px-4">E03 + E04</td><td class="py-2.5 px-4 text-center font-mono font-bold">30</td><td class="py-2.5 px-4">Hoàn thành UX và Design System</td></tr>
+                      <tr class="bg-amber-50/60 dark:bg-amber-950/20"><td class="py-2.5 px-4 font-mono font-bold text-amber-700 dark:text-amber-300">S3</td><td class="py-2.5 px-4 font-semibold">E05</td><td class="py-2.5 px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-300">45</td><td class="py-2.5 px-4">Hoàn thành UI</td></tr>
+                      <tr><td class="py-2.5 px-4 font-mono font-bold">S4</td><td class="py-2.5 px-4">E06 + một phần E07</td><td class="py-2.5 px-4 text-center font-mono font-bold">39</td><td class="py-2.5 px-4">CMS và frontend nền tảng</td></tr>
+                      <tr><td class="py-2.5 px-4 font-mono font-bold">S5</td><td class="py-2.5 px-4">E07 còn lại + E08</td><td class="py-2.5 px-4 text-center font-mono font-bold">35</td><td class="py-2.5 px-4">Hoàn thành frontend và tích hợp</td></tr>
+                      <tr><td class="py-2.5 px-4 font-mono font-bold">S6</td><td class="py-2.5 px-4">E09</td><td class="py-2.5 px-4 text-center font-mono font-bold">21</td><td class="py-2.5 px-4">Hoàn thiện Content và SEO</td></tr>
+                      <tr><td class="py-2.5 px-4 font-mono font-bold">S7</td><td class="py-2.5 px-4">E10</td><td class="py-2.5 px-4 text-center font-mono font-bold">30</td><td class="py-2.5 px-4">QA và UAT</td></tr>
+                      <tr><td class="py-2.5 px-4 font-mono font-bold">S8</td><td class="py-2.5 px-4">E11</td><td class="py-2.5 px-4 text-center font-mono font-bold">16</td><td class="py-2.5 px-4">Go-live và bàn giao</td></tr>
+                      <tr class="bg-slate-50 dark:bg-slate-800/50"><td class="py-2.5 px-4 font-semibold text-slate-600 dark:text-slate-300">Sau Go-live</td><td class="py-2.5 px-4">E12</td><td class="py-2.5 px-4 text-center font-mono font-bold">23</td><td class="py-2.5 px-4">Maintenance</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Biểu đồ cột S1 - S8 (Thang 0, 15, 30, 45, 60) -->
+                <div class="xl:col-span-5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 p-5">
+                  <div class="flex items-center justify-between mb-4">
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Biểu đồ phân bổ SP (S1–S8)</p>
+                      <p class="text-xs text-slate-500 dark:text-slate-400">Tổng trước Go-live: <strong class="text-slate-900 dark:text-white">251 SP</strong></p>
+                    </div>
+                    <span class="px-2 py-1 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[11px] font-semibold">Capacity: 40–45 SP</span>
+                  </div>
+
+                  <!-- SVG Bar Chart -->
+                  <div class="w-full overflow-x-auto">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto select-none">
+                      <!-- Grid lines: 60 (y=20), 45 (y=60), 30 (y=100), 15 (y=140), 0 (y=180) -->
+                      <g class="stroke-slate-200 dark:stroke-slate-700" stroke-width="1">
+                        <line x1="36" y1="20" x2="348" y2="20" stroke-dasharray="3 3" />
+                        <line x1="36" y1="60" x2="348" y2="60" stroke-dasharray="3 3" />
+                        <line x1="36" y1="100" x2="348" y2="100" stroke-dasharray="3 3" />
+                        <line x1="36" y1="140" x2="348" y2="140" stroke-dasharray="3 3" />
+                        <line x1="36" y1="180" x2="348" y2="180" />
+                      </g>
+                      <!-- Capacity Band 40-45 SP (y=60 to y=73.3) -->
+                      <rect x="36" y="60" width="312" height="13.3" fill="#10b981" fill-opacity="0.14" />
+                      <line x1="36" y1="60" x2="348" y2="60" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 2" />
+
+                      <!-- Y-Axis Labels -->
+                      <g class="fill-slate-400 text-[10px] font-mono" text-anchor="end">
+                        <text x="30" y="23">60</text>
+                        <text x="30" y="63">45</text>
+                        <text x="30" y="103">30</text>
+                        <text x="30" y="143">15</text>
+                        <text x="30" y="183">0</text>
+                      </g>
+
+                      <!-- Bars: scale = 160px / 60SP = 2.6667 px per SP -->
+                      <!-- S1: 35 -> h=93.3, y=86.7 -->
+                      <g>
+                        <rect x="46" y="86.7" width="26" height="93.3" rx="5" fill="#4f46e5" />
+                        <text x="59" y="81" text-anchor="middle" class="fill-slate-700 dark:fill-slate-200 text-[10px] font-mono font-bold">35</text>
+                        <text x="59" y="198" text-anchor="middle" class="fill-slate-500 text-[10px] font-mono font-bold">S1</text>
+                      </g>
+                      <!-- S2: 30 -> h=80, y=100 -->
+                      <g>
+                        <rect x="84" y="100" width="26" height="80" rx="5" fill="#4f46e5" />
+                        <text x="97" y="94" text-anchor="middle" class="fill-slate-700 dark:fill-slate-200 text-[10px] font-mono font-bold">30</text>
+                        <text x="97" y="198" text-anchor="middle" class="fill-slate-500 text-[10px] font-mono font-bold">S2</text>
+                      </g>
+                      <!-- S3: 45 -> h=120, y=60 (Bottleneck highlight) -->
+                      <g>
+                        <rect x="122" y="60" width="26" height="120" rx="5" fill="#f59e0b" />
+                        <text x="135" y="54" text-anchor="middle" class="fill-amber-600 dark:fill-amber-400 text-[10px] font-mono font-bold">45</text>
+                        <text x="135" y="198" text-anchor="middle" class="fill-amber-600 dark:fill-amber-400 text-[10px] font-mono font-bold">S3</text>
+                      </g>
+                      <!-- S4: 39 -> h=104, y=76 -->
+                      <g>
+                        <rect x="160" y="76" width="26" height="104" rx="5" fill="#4f46e5" />
+                        <text x="173" y="70" text-anchor="middle" class="fill-slate-700 dark:fill-slate-200 text-[10px] font-mono font-bold">39</text>
+                        <text x="173" y="198" text-anchor="middle" class="fill-slate-500 text-[10px] font-mono font-bold">S4</text>
+                      </g>
+                      <!-- S5: 35 -> h=93.3, y=86.7 -->
+                      <g>
+                        <rect x="198" y="86.7" width="26" height="93.3" rx="5" fill="#4f46e5" />
+                        <text x="211" y="81" text-anchor="middle" class="fill-slate-700 dark:fill-slate-200 text-[10px] font-mono font-bold">35</text>
+                        <text x="211" y="198" text-anchor="middle" class="fill-slate-500 text-[10px] font-mono font-bold">S5</text>
+                      </g>
+                      <!-- S6: 21 -> h=56, y=124 -->
+                      <g>
+                        <rect x="236" y="124" width="26" height="56" rx="5" fill="#0ea5e9" />
+                        <text x="249" y="118" text-anchor="middle" class="fill-slate-700 dark:fill-slate-200 text-[10px] font-mono font-bold">21</text>
+                        <text x="249" y="198" text-anchor="middle" class="fill-slate-500 text-[10px] font-mono font-bold">S6</text>
+                      </g>
+                      <!-- S7: 30 -> h=80, y=100 -->
+                      <g>
+                        <rect x="274" y="100" width="26" height="80" rx="5" fill="#0ea5e9" />
+                        <text x="287" y="94" text-anchor="middle" class="fill-slate-700 dark:fill-slate-200 text-[10px] font-mono font-bold">30</text>
+                        <text x="287" y="198" text-anchor="middle" class="fill-slate-500 text-[10px] font-mono font-bold">S7</text>
+                      </g>
+                      <!-- S8: 16 -> h=42.7, y=137.3 -->
+                      <g>
+                        <rect x="312" y="137.3" width="26" height="42.7" rx="5" fill="#10b981" />
+                        <text x="325" y="131" text-anchor="middle" class="fill-slate-700 dark:fill-slate-200 text-[10px] font-mono font-bold">16</text>
+                        <text x="325" y="198" text-anchor="middle" class="fill-slate-500 text-[10px] font-mono font-bold">S8</text>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 4: Phân tích điểm nghẽn -->
+            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 4. Phân tích điểm nghẽn</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <!-- Điểm nghẽn 1 -->
+                <div class="p-5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/60 space-y-3">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900 text-amber-900 dark:text-amber-200 text-xs font-bold">Điểm nghẽn 1</span>
+                    <h5 class="font-bold text-base text-slate-900 dark:text-white mt-1.5">Điểm nghẽn 1 – Sprint 3: UI Design</h5>
+                    <p class="text-xs font-semibold text-amber-800 dark:text-amber-300">45 SP là mức cao nhất trong kế hoạch.</p>
+                  </div>
+                  <div>
+                    <p class="font-bold text-rose-700 dark:text-rose-400">Rủi ro:</p>
+                    <ul class="space-y-1 text-slate-700 dark:text-slate-300 mt-1">
+                      <li>- Khách hàng phản hồi chậm.</li>
+                      <li>- Thay đổi nhận diện thương hiệu.</li>
+                      <li>- Chưa có content hoàn chỉnh.</li>
+                      <li>- Phát sinh thêm trang ngoài scope.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400">Giải pháp:</p>
+                    <ul class="space-y-1 text-slate-700 dark:text-slate-300 mt-1">
+                      <li>- Chốt Design System trước.</li>
+                      <li>- Thiết kế và duyệt từng nhóm trang.</li>
+                      <li>- Sử dụng component tái sử dụng.</li>
+                      <li>- Xác định deadline phản hồi.</li>
+                      <li>- Đưa các trang ít quan trọng xuống backlog.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Điểm nghẽn 2 -->
+                <div class="p-5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200 dark:border-indigo-900/60 space-y-3">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded bg-indigo-200/80 dark:bg-indigo-900 text-indigo-900 dark:text-indigo-200 text-xs font-bold">Điểm nghẽn 2</span>
+                    <h5 class="font-bold text-base text-slate-900 dark:text-white mt-1.5">Điểm nghẽn 2 – Sprint 4–5: Front-end</h5>
+                  </div>
+                  <div>
+                    <p class="font-bold text-rose-700 dark:text-rose-400">Rủi ro:</p>
+                    <ul class="space-y-1 text-slate-700 dark:text-slate-300 mt-1">
+                      <li>- UI chưa được duyệt hoàn toàn.</li>
+                      <li>- Thay đổi layout sau khi code.</li>
+                      <li>- Phụ thuộc vào plugin hoặc CMS.</li>
+                      <li>- Thiếu nội dung thật.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400">Giải pháp:</p>
+                    <ul class="space-y-1 text-slate-700 dark:text-slate-300 mt-1">
+                      <li>- Xây dựng CMS và component nền tảng trước.</li>
+                      <li>- Handoff từng page template.</li>
+                      <li>- Chỉ code các phần đã đủ DoR.</li>
+                      <li>- Không chờ toàn bộ Figma hoàn thành mới bắt đầu development.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 5: Tối ưu thời gian bằng thực hiện song song -->
+            <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 5. Tối ưu thời gian bằng thực hiện song song</h4>
+              <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900/60 text-sm space-y-2 text-slate-700 dark:text-slate-300">
+                <p>Không nhất thiết phải đợi đến Sprint 6 mới bắt đầu Content.</p>
+                <p>Minh họa phương án chồng lấn công việc. Đây là phương án tối ưu hóa, không phải lịch cam kết.</p>
+                <p><strong>Content/SEO</strong> có thể chuẩn bị từ <strong>Sprint 2–3</strong>. <strong>Development</strong> có thể bắt đầu các thành phần đã được duyệt từ <strong>Sprint 3</strong>.</p>
+                <p class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-sky-200/80 dark:border-sky-800 font-medium text-sky-900 dark:text-sky-200">
+                  <strong>Lưu ý:</strong> Nếu áp dụng lịch song song, cần phân bổ lại Story và capacity để tránh tính trùng 21 SP của E09.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buổi 5: Xử lý 3 tình huống phát sinh -->
+          <div id="buoi-5" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-mono text-xs font-bold">Tuần 3 • Buổi 5</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">Buổi 5. Xử lý 3 tình huống phát sinh</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-sm">
+              <!-- Tình huống 1 -->
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3">
+                <div class="space-y-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-xs font-bold">Tình huống 1</span>
+                  <h4 class="font-bold text-base text-slate-900 dark:text-white">Tình huống 1 — Khách hàng trễ Content</h4>
+                  <p class="text-slate-600 dark:text-slate-400"><strong>Vấn đề:</strong> UI đã xong nhưng khách hàng chưa cung cấp hình ảnh và nội dung.</p>
+                  <div>
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">Cách xử lý:</p>
+                    <ol class="space-y-1 text-slate-700 dark:text-slate-300">
+                      <li>1. Ghi nhận dependency đang bị chặn.</li>
+                      <li>2. Thông báo ảnh hưởng đến Sprint Goal.</li>
+                      <li>3. Sử dụng placeholder có kiểm soát nếu không ảnh hưởng nghiệm thu.</li>
+                      <li>4. Đưa Story phụ thuộc content về trạng thái Blocked hoặc chuyển sang Sprint sau.</li>
+                      <li>5. Thống nhất lại deadline và phạm vi.</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tình huống 2 -->
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3">
+                <div class="space-y-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 text-xs font-bold">Tình huống 2</span>
+                  <h4 class="font-bold text-base text-slate-900 dark:text-white">Tình huống 2 — Phát hiện lỗi nghiêm trọng trong UAT</h4>
+                  <p class="text-slate-600 dark:text-slate-400"><strong>Vấn đề:</strong> Form liên hệ không gửi được thông tin khách hàng.</p>
+                  <div>
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">Cách xử lý:</p>
+                    <ol class="space-y-1 text-slate-700 dark:text-slate-300">
+                      <li>1. Tạo bug với mức độ ưu tiên phù hợp.</li>
+                      <li>2. Đánh giá ảnh hưởng kinh doanh.</li>
+                      <li>3. Developer sửa lỗi.</li>
+                      <li>4. QA kiểm thử lại và regression test.</li>
+                      <li>5. Không Go-live nếu lỗi blocking chưa được xử lý hoặc chưa có phương án được phê duyệt.</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tình huống 3 -->
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3">
+                <div class="space-y-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 text-xs font-bold">Tình huống 3</span>
+                  <h4 class="font-bold text-base text-slate-900 dark:text-white">Tình huống 3 — Thay đổi DNS khi Go-live</h4>
+                  <p class="text-slate-600 dark:text-slate-400"><strong>Vấn đề:</strong> Domain chưa trỏ đúng hosting hoặc website cũ bị gián đoạn.</p>
+                  <div>
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">Cách xử lý:</p>
+                    <ol class="space-y-1 text-slate-700 dark:text-slate-300">
+                      <li>1. Backup website và database.</li>
+                      <li>2. Kiểm tra cấu hình DNS trước khi thay đổi.</li>
+                      <li>3. Chuẩn bị rollback plan.</li>
+                      <li>4. Kiểm tra SSL, redirect và production URL.</li>
+                      <li>5. Xác nhận tracking, form và index sau triển khai.</li>
+                      <li>6. Theo dõi website sau Go-live.</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buổi 6: Ma trận trách nhiệm RACI -->
+          <div id="buoi-6" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-mono text-xs font-bold">Tuần 3 • Buổi 6</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">Buổi 6. Ma trận trách nhiệm RACI</h3>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+                    <th class="py-3 px-4 font-semibold">Công việc</th>
+                    <th class="py-3 px-4 font-semibold text-center">PM</th>
+                    <th class="py-3 px-4 font-semibold text-center">Client</th>
+                    <th class="py-3 px-4 font-semibold text-center">Designer</th>
+                    <th class="py-3 px-4 font-semibold text-center">Dev</th>
+                    <th class="py-3 px-4 font-semibold text-center">QA/SEO</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-xs">
+                  <tr>
+                    <td class="py-2.5 px-4 font-sans font-semibold text-sm">Chốt scope</td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">A/R</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-sans font-semibold text-sm">Duyệt UI</td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">A</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-sans font-semibold text-sm">CMS/Frontend</td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">A</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 font-bold">I</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-sans font-semibold text-sm">Content</td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">A</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-sans font-semibold text-sm">QA/UAT</td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">A</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-sans font-semibold text-sm">Go-live</td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">A</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 font-bold">I</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-sans font-semibold text-sm">Handover</td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">A/R</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 font-bold">I</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">R</span></td>
+                    <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">C</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">- <strong>R – Responsible:</strong> Người trực tiếp thực hiện.</div>
+              <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">- <strong>A – Accountable:</strong> Người chịu trách nhiệm cuối cùng.</div>
+              <div class="p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">- <strong>C – Consulted:</strong> Người được tham vấn.</div>
+              <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">- <strong>I – Informed:</strong> Người cần được thông báo.</div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Đây là ma trận mẫu, cần điều chỉnh theo quyền phê duyệt thực tế của dự án.</p>
+
+            <!-- Đầu ra tuần 3 -->
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60">
+              <h4 class="font-bold text-emerald-800 dark:text-emerald-300 text-sm uppercase tracking-wider mb-2.5">Đầu ra tuần 3</h4>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm text-slate-800 dark:text-slate-200">
+                <li>- Sprint Plan gồm 8 Sprint.</li>
+                <li>- Biểu đồ phân bổ Story Point.</li>
+                <li>- Bảng capacity.</li>
+                <li>- Ma trận RACI.</li>
+                <li>- 3 kịch bản xử lý rủi ro.</li>
+                <li>- Deployment và rollback checklist.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION V: TUẦN 4 — DIỄN TẬP, BẢO VỆ & BÀN GIAO -->
+        <section id="sec-5" data-group="week4" class="curriculum-section scroll-mt-32 space-y-6">
+          <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-6 text-white shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-100 mb-1">
+              <span>Phần V • Học phần 4</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">V. Tuần 4 — Diễn tập, bảo vệ & bàn giao</h2>
+            <p class="text-sm sm:text-base text-emerald-100 mt-1.5"><strong>Mục tiêu:</strong> Vận hành thử toàn bộ quy trình và chứng minh tính khả thi của kế hoạch.</p>
+          </div>
+
+          <!-- Buổi 7: Chạy thử dự án website -->
+          <div id="buoi-7" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">Tuần 4 • Buổi 7</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">Buổi 7. Chạy thử dự án website</h3>
+            </div>
+
+            <!-- Bước 1: Workflow Kanban -->
+            <div class="space-y-3">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 1. Khởi tạo board quản lý</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">Thiết lập workflow đơn giản:</p>
+              <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+                <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Backlog</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3.5 py-2 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">Ready</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3.5 py-2 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">In Progress</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3.5 py-2 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800">Review</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3.5 py-2 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Testing</span>
+                <span class="text-slate-400">→</span>
+                <span class="px-3.5 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Done</span>
+                <span class="ml-2 px-3.5 py-2 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Blocked</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Có thể bổ sung <strong>Blocked</strong> để đánh dấu Story đang gặp trở ngại.</p>
+            </div>
+
+            <!-- Bước 2: 10 bước Demo -->
+            <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 2. Chọn một luồng hoàn chỉnh để demo</h4>
+              <p class="text-sm font-semibold text-brand-600 dark:text-brand-400">Luồng khuyến nghị: Từ thiết kế đến triển khai trang liên hệ.</p>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-medium">1. Tạo User Story.</div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-medium">2. Viết Acceptance Criteria.</div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-medium">3. Thiết kế Wireframe.</div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-medium">4. Thiết kế UI.</div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-medium">5. Phê duyệt UI.</div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-medium">6. Lập trình giao diện.</div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-medium">7. Tích hợp form.</div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-medium">8. Kiểm thử.</div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-medium">9. UAT.</div>
+                <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 font-bold text-emerald-700 dark:text-emerald-300">10. Bàn giao.</div>
+              </div>
+            </div>
+
+            <!-- Bước 3: Checklist Handover 11 mục tương tác -->
+            <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bước 3. Tạo tài liệu bàn giao</h4>
+                  <p class="text-sm text-slate-600 dark:text-slate-400">Checklist Handover (11 mục – đánh dấu để lưu tiến độ thực hành):</p>
+                </div>
+                <span id="handover-counter" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">0/11 hoàn thành</span>
+              </div>
+              <div id="handover-checklist-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Buổi 8: Thuyết trình và phản biện -->
+          <div id="buoi-8" class="scroll-mt-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-8">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">Tuần 4 • Buổi 8</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-2">Buổi 8. Thuyết trình và phản biện</h3>
+            </div>
+
+            <!-- Cấu trúc bài bảo vệ 10–12 phút -->
+            <div class="space-y-3">
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Cấu trúc bài bảo vệ 10–12 phút</h4>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+                      <th class="py-3 px-4 font-semibold w-1/4">Thời gian</th>
+                      <th class="py-3 px-4 font-semibold">Nội dung</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-brand-600 dark:text-brand-400">1 phút</td><td class="py-2.5 px-4">Mục tiêu và phạm vi dự án</td></tr>
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-brand-600 dark:text-brand-400">2 phút</td><td class="py-2.5 px-4">Kiến trúc Phase – Epic – Story – Task</td></tr>
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-brand-600 dark:text-brand-400">2 phút</td><td class="py-2.5 px-4">Backlog và ước lượng 274 SP</td></tr>
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-brand-600 dark:text-brand-400">2 phút</td><td class="py-2.5 px-4">Kế hoạch 8 Sprint</td></tr>
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-brand-600 dark:text-brand-400">2 phút</td><td class="py-2.5 px-4">Dependency, bottleneck và rủi ro</td></tr>
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-brand-600 dark:text-brand-400">2 phút</td><td class="py-2.5 px-4">Demo quy trình và bàn giao</td></tr>
+                    <tr><td class="py-2.5 px-4 font-mono font-bold text-brand-600 dark:text-brand-400">1 phút</td><td class="py-2.5 px-4">Kết luận</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bộ câu hỏi phản biện (8 câu hỏi - Flashcard Mode) -->
+            <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Bộ câu hỏi phản biện</h4>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Nhấn vào từng câu hỏi để ẩn/hiện câu trả lời khi tự luyện tập bảo vệ đồ án.</p>
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                  <button id="show-all-qa-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">Hiện tất cả đáp án</button>
+                  <button id="hide-all-qa-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Chế độ tự kiểm tra (Ẩn)</button>
+                </div>
+              </div>
+
+              <div id="qa-list-container" class="space-y-3">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION VI: PHÂN BIỆT PHẠM VI THEO TỪNG VAI TRÒ -->
+        <section id="sec-6" data-group="eval" class="curriculum-section scroll-mt-32 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-brand-600 text-white font-mono font-bold text-sm">VI</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">VI. Phân biệt phạm vi theo từng vai trò</h2>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+                    <th class="py-3.5 px-5 font-semibold">Công việc</th>
+                    <th class="py-3.5 px-5 font-semibold text-center">Nếu chỉ thiết kế UI/UX</th>
+                    <th class="py-3.5 px-5 font-semibold text-center">Nếu triển khai website trọn gói</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800" id="role-scope-tbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="p-4 bg-amber-50/70 dark:bg-amber-950/30 border-t border-amber-200/70 dark:border-amber-900/50 text-xs sm:text-sm text-amber-950 dark:text-amber-200 font-medium">
+              Đây là điểm quan trọng khi xây dựng báo giá và hợp đồng. Không nên mặc định thiết kế giao diện đồng nghĩa với triển khai toàn bộ website.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION VII: TIÊU CHÍ ĐÁNH GIÁ CUỐI KHÓA -->
+        <section id="sec-7" data-group="eval" class="curriculum-section scroll-mt-32 space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-brand-600 text-white font-mono font-bold text-sm">VII</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">VII. Tiêu chí đánh giá cuối khóa</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Bảng Rubric 100 điểm -->
+            <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+              <div class="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Thang điểm chấm bảo vệ</h3>
+              </div>
+              <div class="overflow-x-auto flex-1">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+                      <th class="py-3 px-5 font-semibold">Hạng mục</th>
+                      <th class="py-3 px-5 font-semibold text-right">Điểm</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tr><td class="py-3 px-5">Hiểu Agile/Scrum và kiến trúc công việc</td><td class="py-3 px-5 text-right font-mono font-bold">15</td></tr>
+                    <tr><td class="py-3 px-5">Product Backlog và User Story</td><td class="py-3 px-5 text-right font-mono font-bold">20</td></tr>
+                    <tr><td class="py-3 px-5">Story Point và Sprint Planning</td><td class="py-3 px-5 text-right font-mono font-bold">20</td></tr>
+                    <tr><td class="py-3 px-5">Quản trị dependency và rủi ro</td><td class="py-3 px-5 text-right font-mono font-bold">15</td></tr>
+                    <tr><td class="py-3 px-5">QA, UAT và Handover</td><td class="py-3 px-5 text-right font-mono font-bold">15</td></tr>
+                    <tr><td class="py-3 px-5">Demo và thuyết trình</td><td class="py-3 px-5 text-right font-mono font-bold">15</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr class="bg-brand-50/80 dark:bg-brand-950/50 border-t-2 border-brand-200 dark:border-brand-800 font-bold text-slate-900 dark:text-white">
+                      <td class="py-3.5 px-5 text-brand-700 dark:text-brand-300">Tổng</td>
+                      <td class="py-3.5 px-5 text-right font-mono text-base text-brand-700 dark:text-brand-300">100</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bộ sản phẩm cuối khóa cần có (10 mục tương tác) -->
+            <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Bộ sản phẩm cuối khóa cần có</h3>
+                  <span id="deliverables-counter" class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-mono text-xs font-bold">0/10</span>
+                </div>
+                <div id="final-deliverables-list" class="space-y-2">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ghi chú về phương án -->
+          <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong>Ghi chú về phương án:</strong> Giáo trình sử dụng website doanh nghiệp có CMS làm dự án mẫu. Story Point, velocity, lịch Sprint và RACI đều là giả định để đào tạo, không phải số liệu đo được của team SEOvn.org. Lịch Sprint đã được điều chỉnh để tránh tính trùng Story Point và bảo đảm tổng trước Go-live là 251 SP.
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="pt-6 pb-12 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <p>Giáo trình đào tạo quy trình thiết kế website SEOvn.org • Website Project Management & Agile Delivery</p>
+          <div class="flex items-center gap-4 no-print">
+            <button id="reset-progress-btn" type="button" class="text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 underline">Đặt lại checklist</button>
+            <a href="#intro" class="inline-flex items-center gap-1 font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+              <span>Lên đầu trang</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+            </a>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // DỮ LIỆU TƯƠNG TÁC (100% NỘI DUNG GỐC)
+    // ==========================================
+
+    const handoverChecklistItems = [
+      'Tài khoản hosting/domain',
+      'Tài khoản WordPress Admin',
+      'Source code hoặc quyền truy cập repository',
+      'Database và backup',
+      'File Figma',
+      'Danh sách plugin và license',
+      'Tài liệu hướng dẫn CMS',
+      'Cấu hình GA4/GTM/Search Console',
+      'Danh sách redirect',
+      'Tài liệu bảo trì và SLA',
+      'Biên bản nghiệm thu'
+    ];
+
+    const finalDeliverablesItems = [
+      '1. Slide bài giảng và bảo vệ.',
+      '2. Product Backlog 12 Epic – 63 Story.',
+      '3. Hai User Story mẫu đầy đủ.',
+      '4. Kế hoạch 8 Sprint.',
+      '5. Ma trận dependency và RACI.',
+      '6. Bộ DoR, DoD và Acceptance Criteria.',
+      '7. Kịch bản xử lý rủi ro.',
+      '8. Demo website hoặc prototype.',
+      '9. QA/UAT checklist.',
+      '10. Handover checklist.'
+    ];
+
+    const qaQuestionsData = [
+      {
+        q: 'Câu 1: Vì sao không quy đổi 274 SP thành 274 giờ?',
+        a: 'Vì Story Point phản ánh độ lớn tương đối, không phải thời gian tuyệt đối. Thời gian được dự báo dựa trên velocity và capacity thực tế.'
+      },
+      {
+        q: 'Câu 2: Sprint 3 có 45 SP, làm sao chứng minh khả thi?',
+        a: 'Đây là giả định kế hoạch. Cần so sánh với velocity thực tế, kiểm tra capacity và mức độ sẵn sàng của từng Story. Nếu không đủ năng lực, cần giảm scope hoặc chia lại Sprint.'
+      },
+      {
+        q: 'Câu 3: Nếu khách hàng thay đổi yêu cầu giữa Sprint thì làm gì?',
+        a: 'Product Owner đánh giá giá trị và mức ưu tiên. Team trao đổi lại phạm vi để bảo vệ Sprint Goal; nếu thay đổi lớn, cập nhật backlog và lập kế hoạch lại thay vì âm thầm tăng workload.'
+      },
+      {
+        q: 'Câu 4: Tại sao QA không chỉ thực hiện ở cuối dự án?',
+        a: 'Vì kiểm thử sớm giúp phát hiện lỗi với chi phí thấp hơn. QA cần tham gia từ khi phân tích Acceptance Criteria và xuyên suốt quá trình phát triển.'
+      },
+      {
+        q: 'Câu 5: Tại sao E12 nằm trong tổng 274 SP?',
+        a: 'Vì bảo trì, backup, bảo mật, SEO và tối ưu hiệu suất là một phần của vòng đời sản phẩm. Tuy nhiên, 23 SP này được quản lý riêng sau Go-live, không cộng vào phạm vi triển khai ban đầu.'
+      },
+      {
+        q: 'Câu 6: Nếu khách hàng chưa nghiệm thu thì có được Go-live không?',
+        a: 'Chỉ được triển khai nếu người có thẩm quyền chấp nhận rủi ro và quy trình dự án cho phép. Với các yêu cầu bắt buộc, cần hoàn thành UAT Sign-off trước Go-live.'
+      },
+      {
+        q: 'Câu 7: Website chạy đúng trên staging có chắc chắn đúng trên production không?',
+        a: 'Không. Production có thể khác về DNS, SSL, email, cache, database, quyền truy cập và tracking. Vì vậy cần kiểm tra sau deployment.'
+      },
+      {
+        q: 'Câu 8: Làm sao biết dự án đã hoàn thành?',
+        a: 'Khi các deliverable bắt buộc đã bàn giao, Acceptance Criteria và DoD được đáp ứng, UAT được xác nhận, website vận hành ổn định và hồ sơ bàn giao đầy đủ.'
+      }
+    ];
+
+    const roleScopeData = [
+      { task: 'Discovery', uiux: 'Có', full: 'Có' },
+      { task: 'Sitemap/Wireframe', uiux: 'Có', full: 'Có' },
+      { task: 'UI Design', uiux: 'Có', full: 'Có' },
+      { task: 'Design System', uiux: 'Có', full: 'Có' },
+      { task: 'Prototype', uiux: 'Có', full: 'Có' },
+      { task: 'Developer Handoff', uiux: 'Có', full: 'Có' },
+      { task: 'Front-end/CMS', uiux: 'Không bắt buộc', full: 'Có' },
+      { task: 'Content/SEO Implementation', uiux: 'Không bắt buộc', full: 'Có' },
+      { task: 'QA kỹ thuật', uiux: 'Không bắt buộc', full: 'Có' },
+      { task: 'Go-live', uiux: 'Không', full: 'Có' },
+      { task: 'Maintenance', uiux: 'Không bắt buộc', full: 'Có' },
+    ];
+
+    // ==========================================
+    // QUẢN LÝ TRẠNG THÁI CHECKLIST (LOCALSTORAGE)
+    // ==========================================
+    const STORAGE_KEY = 'seovn_agile_curriculum_checks_v1';
+    let checkedState = {};
+    try {
+      checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch (e) {
+      checkedState = {};
+    }
+
+    function saveCheckedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const totalItems = handoverChecklistItems.length + finalDeliverablesItems.length; // 11 + 10 = 21
+      let doneCount = 0;
+
+      handoverChecklistItems.forEach((_, idx) => {
+        if (checkedState[`ho_${idx}`]) doneCount++;
+      });
+      finalDeliverablesItems.forEach((_, idx) => {
+        if (checkedState[`fd_${idx}`]) doneCount++;
+      });
+
+      const hoDone = handoverChecklistItems.filter((_, idx) => checkedState[`ho_${idx}`]).length;
+      const fdDone = finalDeliverablesItems.filter((_, idx) => checkedState[`fd_${idx}`]).length;
+
+      document.getElementById('handover-counter').textContent = `${hoDone}/11 hoàn thành`;
+      document.getElementById('deliverables-counter').textContent = `${fdDone}/10`;
+      document.getElementById('header-progress-text').textContent = `${doneCount}/${totalItems}`;
+
+      const pct = Math.round((doneCount / totalItems) * 100);
+      document.getElementById('sidebar-progress-pct').textContent = `${pct}%`;
+      document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2400);
+    }
+
+    // ==========================================
+    // RENDER CÁC THÀNH PHẦN TƯƠNG TÁC
+    // ==========================================
+
+    function renderChecklists() {
+      // 1. Handover Checklist (Buổi 7 - Bước 3)
+      const hoGrid = document.getElementById('handover-checklist-grid');
+      hoGrid.innerHTML = handoverChecklistItems.map((item, idx) => {
+        const key = `ho_${idx}`;
+        const isChecked = !!checkedState[key];
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition ${isChecked ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-brand-400'}">
+            <input type="checkbox" data-check-key="${key}" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300 dark:border-slate-600" />
+            <span class="text-sm ${isChecked ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-800 dark:text-slate-200 font-medium'}">- ${item}</span>
+          </label>
+        `;
+      }).join('');
+
+      // 2. Final Deliverables (Mục VII)
+      const fdList = document.getElementById('final-deliverables-list');
+      fdList.innerHTML = finalDeliverablesItems.map((item, idx) => {
+        const key = `fd_${idx}`;
+        const isChecked = !!checkedState[key];
+        return `
+          <label class="flex items-center gap-3 p-2.5 rounded-xl border cursor-pointer transition ${isChecked ? 'bg-brand-50/70 dark:bg-brand-950/30 border-brand-300 dark:border-brand-800' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-brand-400'}">
+            <input type="checkbox" data-check-key="${key}" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300 dark:border-slate-600" />
+            <span class="text-sm ${isChecked ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-800 dark:text-slate-200 font-medium'}">${item}</span>
+          </label>
+        `;
+      }).join('');
+
+      // Bind checkbox events
+      document.querySelectorAll('input[data-check-key]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const k = e.target.getAttribute('data-check-key');
+          checkedState[k] = e.target.checked;
+          saveCheckedState();
+          renderChecklists();
+          showToast(e.target.checked ? 'Đã đánh dấu hoàn thành!' : 'Đã bỏ đánh dấu mục.');
+        });
+      });
+    }
+
+    function renderQaCards() {
+      const container = document.getElementById('qa-list-container');
+      container.innerHTML = qaQuestionsData.map((item, idx) => `
+        <div class="qa-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 overflow-hidden">
+          <button type="button" onclick="toggleQa(${idx})" class="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-100/70 dark:hover:bg-slate-800/80 transition">
+            <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${item.q}</span>
+            <span id="qa-badge-${idx}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300 shrink-0">Đang hiện</span>
+          </button>
+          <div id="qa-answer-${idx}" class="qa-answer px-5 pb-4 pt-1 text-sm text-slate-700 dark:text-slate-300 border-t border-slate-200/60 dark:border-slate-700/60 leading-relaxed">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleQa = function(idx) {
+      const ans = document.getElementById(`qa-answer-${idx}`);
+      const badge = document.getElementById(`qa-badge-${idx}`);
+      const isHidden = ans.classList.toggle('hidden');
+      badge.textContent = isHidden ? 'Xem đáp án' : 'Đang hiện';
+      badge.className = isHidden
+        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 shrink-0'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300 shrink-0';
+    };
+
+    document.getElementById('show-all-qa-btn').addEventListener('click', () => {
+      qaQuestionsData.forEach((_, idx) => {
+        document.getElementById(`qa-answer-${idx}`).classList.remove('hidden');
+        const badge = document.getElementById(`qa-badge-${idx}`);
+        badge.textContent = 'Đang hiện';
+        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300 shrink-0';
+      });
+    });
+
+    document.getElementById('hide-all-qa-btn').addEventListener('click', () => {
+      qaQuestionsData.forEach((_, idx) => {
+        document.getElementById(`qa-answer-${idx}`).classList.add('hidden');
+        const badge = document.getElementById(`qa-badge-${idx}`);
+        badge.textContent = 'Xem đáp án';
+        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 shrink-0';
+      });
+    });
+
+    function renderRoleScopeTable() {
+      const tbody = document.getElementById('role-scope-tbody');
+      const badgeStyle = (val) => {
+        if (val === 'Có') return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
+        if (val === 'Không') return 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border-rose-200 dark:border-rose-800';
+        return 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+      };
+      tbody.innerHTML = roleScopeData.map(row => `
+        <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+          <td class="py-3 px-5 font-semibold text-slate-800 dark:text-slate-200">${row.task}</td>
+          <td class="py-3 px-5 text-center">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${badgeStyle(row.uiux)}">${row.uiux}</span>
+          </td>
+          <td class="py-3 px-5 text-center">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${badgeStyle(row.full)}">${row.full}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ==========================================
+    // BỘ LỌC THEO TUẦN & TÌM KIẾM TỪ KHÓA
+    // ==========================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.curriculum-section');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filterVal = btn.getAttribute('data-filter');
+        filterButtons.forEach(b => {
+          b.className = b === btn
+            ? 'filter-btn active px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white transition'
+            : 'filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition';
+        });
+
+        sections.forEach(sec => {
+          const grp = sec.getAttribute('data-group');
+          if (filterVal === 'all' || grp === filterVal) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Search filter across sections
+    const desktopSearch = document.getElementById('global-search');
+    const mobileSearch = document.getElementById('mobile-search');
+    const clearDesktopBtn = document.getElementById('clear-search-desktop');
+    const searchStatusBadge = document.getElementById('search-status-badge');
+
+    function applyKeywordSearch(keyword) {
+      const q = keyword.trim().toLowerCase();
+      desktopSearch.value = keyword;
+      mobileSearch.value = keyword;
+      clearDesktopBtn.classList.toggle('hidden', !q);
+
+      if (!q) {
+        sections.forEach(sec => sec.classList.remove('hidden'));
+        searchStatusBadge.classList.add('hidden');
+        // Reset filter pill to all
+        filterButtons.forEach(b => {
+          b.className = b.getAttribute('data-filter') === 'all'
+            ? 'filter-btn active px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white transition'
+            : 'filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition';
+        });
+        return;
+      }
+
+      let matchedCount = 0;
+      sections.forEach(sec => {
+        const text = sec.textContent.toLowerCase();
+        if (text.includes(q)) {
+          sec.classList.remove('hidden');
+          matchedCount++;
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      searchStatusBadge.textContent = `Tìm thấy ${matchedCount} phần khớp từ khóa`;
+      searchStatusBadge.classList.remove('hidden');
+    }
+
+    desktopSearch.addEventListener('input', (e) => applyKeywordSearch(e.target.value));
+    mobileSearch.addEventListener('input', (e) => applyKeywordSearch(e.target.value));
+    clearDesktopBtn.addEventListener('click', () => applyKeywordSearch(''));
+
+    // Reset checklist button
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      checkedState = {};
+      saveCheckedState();
+      renderChecklists();
+      showToast('Đã đặt lại toàn bộ trạng thái checklist!');
+    });
+
+    // Dark Mode Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Mobile Drawer
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const closeMobileMenu = document.getElementById('close-mobile-menu');
+    const desktopNav = document.getElementById('desktop-nav-container');
+    const mobileNav = document.getElementById('mobile-nav-container');
+
+    mobileNav.innerHTML = desktopNav.innerHTML;
+    mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+    mobileBackdrop.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    closeMobileMenu.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    mobileNav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') mobileDrawer.classList.add('hidden');
+    });
+
+    // Scroll Spy for Active TOC Link
+    const tocLinks = document.querySelectorAll('.toc-link');
+    const spyTargets = Array.from(tocLinks)
+      .map(link => document.getElementById(link.getAttribute('data-target')))
+      .filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      let currentId = '';
+      const scrollPos = window.scrollY + 160;
+      spyTargets.forEach(el => {
+        if (el.offsetTop <= scrollPos) {
+          currentId = el.id;
+        }
+      });
+      tocLinks.forEach(link => {
+        const isCurrent = link.getAttribute('data-target') === currentId;
+        if (isCurrent) {
+          link.classList.add('bg-brand-50', 'text-brand-700', 'dark:bg-brand-950/70', 'dark:text-brand-300', 'font-bold');
+        } else {
+          link.classList.remove('bg-brand-50', 'text-brand-700', 'dark:bg-brand-950/70', 'dark:text-brand-300', 'font-bold');
+        }
+      });
+    }, { passive: true });
+
+    // Initialize All
+    document.addEventListener('DOMContentLoaded', () => {
+      renderChecklists();
+      renderQaCards();
+      renderRoleScopeTable();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>
