@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width">
+<title>Bài giảng Tuần 2: Product Backlog và ước lượng</title>
+<style>
+body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#1f1e1d;background:#fff;overflow-wrap:break-word}
+p,h1,h2,h3,h4,h5,h6,li,td,th,figcaption{unicode-bidi:plaintext}
+h1,h2,h3,h4,h5,h6{line-height:1.3}
+img{max-width:100%;height:auto}
+.crop{display:inline-block;position:relative;overflow:hidden;max-width:100%}
+.crop img{position:absolute;max-width:none}
+figure{margin:1.5rem 0}
+figcaption{color:#5e5d59;font-size:.875rem}
+[data-align=center]{display:block;margin-inline:auto;text-align:center}
+[data-align=right]{display:block;margin-left:auto;text-align:right}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #d1cfc5;padding:.4rem .6rem;vertical-align:top}
+th{background:#f5f4ed;text-align:start}
+table[data-door-borders] :is(th,td){border-width:0}
+table[data-door-borders=horizontal] :is(th,td){border-block-width:1px}
+pre,code{font-family:ui-monospace,monospace;font-size:.875em;background:#f5f4ed}
+pre{padding:1rem;white-space:pre-wrap}
+pre code{font-size:inherit}
+blockquote{margin-inline:0;padding-inline-start:1rem;border-inline-start:3px solid #d1cfc5}
+blockquote[data-callout]{position:relative;padding:10px 16px 10px 44px;border:0;border-radius:12px;background:14px 13px/20px no-repeat;color:#1f1e1d;color-scheme:light;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+blockquote[data-callout=info]{background-color:#e5effb;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231757ac' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.376'/%3E%3Ccircle cx='10' cy='6.5' r='.375' fill='%231757ac'/%3E%3Cpath d='M10 9.63V13.38'/%3E%3C/svg%3E")}
+blockquote[data-callout=success]{background-color:#def2e0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23006c10' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.375'/%3E%3Cpath d='M6.75 10.375L9.25 13.125L13.25 7.375'/%3E%3C/svg%3E")}
+blockquote[data-callout=warning]{background-color:#fef6e3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23794c02' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.958 11.5L12.727 6.24C11.824 4.77 11.373 4.04 10.794 3.79C10.287 3.57 9.713 3.57 9.206 3.79C8.627 4.04 8.176 4.77 7.273 6.24L4.042 11.5C3.063 13.09 2.574 13.89 2.63 14.55C2.679 15.12 2.972 15.64 3.434 15.98C3.964 16.38 4.899 16.38 6.769 16.38L13.231 16.38C15.101 16.38 16.036 16.38 16.566 15.98C17.028 15.64 17.321 15.12 17.37 14.55C17.426 13.89 16.937 13.09 15.958 11.5ZM10 7.62V10.38'/%3E%3Ccircle cx='10' cy='13' r='.375' fill='%23794c02'/%3E%3C/svg%3E")}
+.callout-lead{position:absolute;left:14px;opacity:0}
+blockquote[data-callout]>:first-child{margin-top:0}
+blockquote[data-callout]>:last-child{margin-bottom:0}
+li>p{margin:.25rem 0}
+li[data-checked]{list-style:none}
+li[data-checked]>:is(p,h1,h2,h3,h4,h5,h6):first-child{display:inline}
+mark{background:#fde5b4}
+mark[data-color=green]{background:#c7eac5}
+mark[data-color=blue]{background:#cfe2f9}
+mark[data-color=pink]{background:#f7d3e0}
+mark[data-color=purple]{background:#e0dcf8}
+mark[data-color=grey]{background:#e1e1de}
+mark[data-color=red]{background:#f9bebe}
+mark[data-color=orange]{background:#f7d9ca}
+mark[data-color=teal]{background:#bfeee5}
+[data-bg-deep]{color-scheme:dark;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[data-bg-deep] a[href]{color:light-dark(#00e,#9dc8f7)}
+[data-bg-deep] code{background:#fff3;background:light-dark(#f5f4ed,#fff3)}
+a mark[data-bg-deep]{text-decoration:underline}
+[data-bg-deep] figcaption{color:inherit}
+[data-bg-deep] :is(pre,:is(mark,th,[data-bg]):not([data-bg-deep])){color-scheme:light;color:#1f1e1d}
+[data-text-color=red]{color:#a42528;color:light-dark(#a42528,#f17778)}
+[data-text-color=yellow]{color:#895902;color:light-dark(#895902,#e49c06)}
+[data-text-color=green]{color:#006c10;color:light-dark(#006c10,#53c556)}
+[data-text-color=teal]{color:#006674;color:light-dark(#006674,#00c2c9)}
+[data-text-color=purple]{color:#5437b8;color:light-dark(#5437b8,#a89af0)}
+[data-text-color=grey]{color:#5e5e5e;color:light-dark(#5e5e5e,#a4a4a4)}
+[data-text-color=orange]{color:#90370f;color:light-dark(#90370f,#f18a59)}
+[data-text-color=pink]{color:#902552;color:light-dark(#902552,#ee7fac)}
+@supports not (color:light-dark(#000,#fff)){[data-bg-deep] [data-text-color]{color:inherit}}
+[data-door-font=sans]{font-family:system-ui}
+[data-door-font=serif]{font-family:Georgia}
+[data-door-font=mono]{font-family:ui-monospace}
+[data-door-font=arial]{font-family:Arial}
+[data-door-font=courier]{font-family:Courier New}
+[data-door-font=georgia]{font-family:Georgia}
+[data-door-font=helvetica]{font-family:Helvetica}
+[data-door-font=times]{font-family:Times New Roman}
+[data-door-font=verdana]{font-family:Verdana}
+</style>
+</head>
+<body>
+<h1 id="bài-giảng-tuần-2-product-backlog-và-ước-lượng">Bài giảng Tuần 2: Product Backlog và ước lượng</h1>
+<p>Phần III, Học phần 2 · Tài liệu cho giảng viên và học viên</p>
+<h2 id="tổng-quan-bài-học">Tổng quan bài học</h2>
+<p><strong>Mục tiêu chung:</strong> biến yêu cầu của khách hàng thành backlog có thể thực hiện và kiểm thử.</p>
+<p>Sau tuần học, học viên có thể:</p>
+<ol><li><p>Phân biệt yêu cầu thô với yêu cầu đủ rõ để thực hiện.</p></li><li><p>Viết User Story đúng cấu trúc và kiểm tra bằng INVEST.</p></li><li><p>Viết Acceptance Criteria theo Given – When – Then.</p></li><li><p>Phân biệt DoR, Acceptance Criteria, DoD và UAT Sign-off.</p></li><li><p>Ước lượng Story Point bằng Planning Poker.</p></li><li><p>Xây dựng Product Backlog có ưu tiên và dependency.</p></li></ol>
+<p><strong>Tình huống xuyên suốt:</strong> một doanh nghiệp dịch vụ muốn làm lại website để giới thiệu dịch vụ và thu thập khách hàng tiềm năng.</p>
+<p><strong>Thời lượng đề xuất:</strong> mỗi buổi 150 phút.</p>
+<table><thead><tr><th>Buổi</th><th>Nội dung</th><th>Phân bổ thời gian</th></tr></thead><tbody><tr><td>Buổi 2</td><td>Thu thập và chuyển đổi yêu cầu</td><td>Khởi động 15’, yêu cầu thô 35’, User Story 40’, INVEST 30’, thực hành 30’</td></tr><tr><td>Buổi 3</td><td>Acceptance Criteria, chất lượng, ước lượng, backlog</td><td>AC 35’, DoR/DoD 20’, Story Point và Planning Poker 45’, backlog 35’, tổng kết 15’</td></tr></tbody></table>
+<h2 id="khởi-động-một-câu-yêu-cầu-nhiều-cách-hiểu">Khởi động: một câu yêu cầu, nhiều cách hiểu</h2>
+<p>Giảng viên đọc câu sau, mỗi học viên ghi ra ba thứ mình sẽ làm đầu tiên:</p>
+<blockquote><p>“Tôi muốn website đẹp, hiện đại, chuyên nghiệp và có khả năng thu hút khách hàng.”</p></blockquote>
+<p>So sánh câu trả lời. Người thì vẽ giao diện, người chọn công nghệ, người viết nội dung. Sự khác biệt này cho thấy team chưa có hiểu biết chung, và backlog là công cụ tạo ra hiểu biết đó.</p>
+<h2 id="bước-1-yêu-cầu-thô-và-yêu-cầu-có-thể-thực-hiện">Bước 1. Yêu cầu thô và yêu cầu có thể thực hiện</h2>
+<p><strong>Yêu cầu thô</strong> nói lên mong muốn nhưng chưa xác định ai, làm gì, và thế nào là đạt. <strong>Yêu cầu có thể thực hiện</strong> đủ rõ để giao việc và kiểm chứng kết quả.</p>
+<table><thead><tr><th>Câu hỏi cần đặt</th><th>Vì sao cần hỏi</th><th>Ví dụ câu trả lời (giả định)</th></tr></thead><tbody><tr><td>Website phục vụ nhóm khách hàng nào?</td><td>Quyết định nội dung và giọng điệu</td><td>Chủ doanh nghiệp nhỏ</td></tr><tr><td>Mục tiêu chính là bán hàng hay thu lead?</td><td>Quyết định luồng người dùng</td><td>Thu lead</td></tr><tr><td>Người dùng cần thực hiện hành động gì?</td><td>Xác định nút kêu gọi hành động</td><td>Gửi form tư vấn</td></tr><tr><td>Cần quản lý nội dung nào trong CMS?</td><td>Xác định cấu trúc dữ liệu</td><td>Dịch vụ, bài viết, dự án</td></tr><tr><td>Cần tích hợp hệ thống nào?</td><td>Phát hiện dependency và rủi ro</td><td>Email, CRM</td></tr><tr><td>Tiêu chí nào xác nhận đạt yêu cầu?</td><td>Làm cơ sở nghiệm thu</td><td>Form gửi được, lead vào CRM</td></tr></tbody></table>
+<p><strong>Mẹo phỏng vấn:</strong> khi khách hàng dùng tính từ như “đẹp” hay “hiện đại”, hãy xin hai, ba website họ thích và hỏi họ thích điểm nào. Kết thúc buổi trao đổi bằng cách đọc lại điều mình hiểu để khách hàng xác nhận.</p>
+<p><strong>Hoạt động (15’):</strong> học viên đóng vai theo cặp, một người là khách hàng, một người phỏng vấn. Sản phẩm là bảng gồm câu hỏi, câu trả lời và điểm còn chưa rõ.</p>
+<h2 id="bước-2-viết-user-story">Bước 2. Viết User Story</h2>
+<p><strong>Công thức:</strong> Là một [đối tượng], tôi muốn [nhu cầu], để [giá trị nhận được].</p>
+<ul><li><p><strong>Đối tượng:</strong> một vai trò cụ thể, tránh viết chung chung là “người dùng” khi có nhiều nhóm.</p></li><li><p><strong>Nhu cầu:</strong> điều họ muốn làm được, không áp đặt giải pháp kỹ thuật.</p></li><li><p><strong>Giá trị:</strong> lý do nhu cầu đáng làm. Nếu không viết được phần này, cần xem lại Story.</p></li></ul>
+<p><strong>Chưa tốt:</strong> “Thiết kế trang chủ.”</p>
+<p><strong>Tốt hơn:</strong> “Là một khách hàng tiềm năng, tôi muốn hiểu các dịch vụ chính ngay tại trang chủ, để lựa chọn dịch vụ phù hợp và liên hệ doanh nghiệp.”</p>
+<p>User Story tập trung vào giá trị, còn “thiết kế trang chủ” là công việc thực hiện (Task).</p>
+<table><thead><tr><th>Cấp</th><th>Ý nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Epic</td><td>Nhóm chức năng lớn</td><td>Trang chủ</td></tr><tr><td>User Story</td><td>Một giá trị cho một đối tượng</td><td>Khách tiềm năng hiểu dịch vụ chính</td></tr><tr><td>Task</td><td>Việc cần làm để hoàn thành Story</td><td>Vẽ wireframe, thiết kế UI, lập trình, kiểm thử</td></tr></tbody></table>
+<p>Thêm hai ví dụ:</p>
+<ul><li><p>Là một biên tập viên, tôi muốn tự thêm và sửa dịch vụ trong CMS, để cập nhật nội dung mà không cần developer.</p></li><li><p>Là một nhân viên kinh doanh, tôi muốn nhận thông báo khi có lead mới, để liên hệ khách hàng kịp thời.</p></li></ul>
+<h2 id="bước-3-kiểm-tra-bằng-invest">Bước 3. Kiểm tra bằng INVEST</h2>
+<table><thead><tr><th>Tiêu chí</th><th>Ý nghĩa</th><th>Câu hỏi tự kiểm tra</th></tr></thead><tbody><tr><td>Independent</td><td>Tương đối độc lập</td><td>Story có phải chờ Story khác mới làm được không?</td></tr><tr><td>Negotiable</td><td>Có thể trao đổi, điều chỉnh</td><td>Còn chỗ để team đề xuất cách làm không?</td></tr><tr><td>Valuable</td><td>Mang lại giá trị</td><td>Ai được lợi và được lợi gì?</td></tr><tr><td>Estimable</td><td>Ước lượng được</td><td>Team đã hiểu đủ để cho điểm chưa?</td></tr><tr><td>Small</td><td>Đủ nhỏ</td><td>Có hoàn thành trong một Sprint không?</td></tr><tr><td>Testable</td><td>Kiểm thử được</td><td>Làm sao biết là đã đạt?</td></tr></tbody></table>
+<p><strong>Ví dụ chia nhỏ:</strong> Story 21 SP “Làm toàn bộ website gồm thiết kế, lập trình, SEO, QA” nên được tách theo giá trị người dùng nhận được:</p>
+<ol><li><p>Khách tiềm năng xem danh sách dịch vụ.</p></li><li><p>Khách tiềm năng xem chi tiết một dịch vụ.</p></li><li><p>Khách tiềm năng gửi form liên hệ.</p></li><li><p>Biên tập viên quản lý dịch vụ trong CMS.</p></li><li><p>Khách tiềm năng tìm thấy trang dịch vụ qua công cụ tìm kiếm.</p></li></ol>
+<p><strong>Lỗi thường gặp:</strong> tách theo công đoạn (một Story thiết kế, một Story code, một Story test). Cách này khiến không Story nào tự mang lại giá trị. QA nên nằm trong từng Story.</p>
+<h2 id="bài-thực-hành-buổi-2">Bài thực hành buổi 2</h2>
+<p><strong>Đề bài (30’, nhóm 3–4 người):</strong> chuyển ba yêu cầu sau thành User Story, kiểm tra INVEST và ghi câu hỏi còn thiếu.</p>
+<ol><li><p>“Tôi muốn khách liên hệ được dễ dàng.”</p></li><li><p>“Tôi muốn tự đăng bài.”</p></li><li><p>“Website phải lên Google.”</p></li></ol>
+<p><strong>Đáp án gợi ý:</strong></p>
+<ol><li><p>Là một khách hàng tiềm năng, tôi muốn gửi yêu cầu tư vấn ngay trên website, để được doanh nghiệp liên hệ lại. Cần hỏi: form gồm trường nào, ai nhận thông tin?</p></li><li><p>Là một biên tập viên, tôi muốn tạo, sửa và xuất bản bài viết, để chủ động cập nhật nội dung. Cần hỏi: có cần duyệt bài trước khi đăng không?</p></li><li><p>Là một khách hàng tiềm năng, tôi muốn tìm thấy trang dịch vụ khi tìm kiếm trên Google, để biết đến doanh nghiệp. Cần hỏi: từ khóa và khu vực nào? Lưu ý: team không thể cam kết thứ hạng, chỉ nghiệm thu được các hạng mục kỹ thuật như tiêu đề, mô tả, sitemap, khả năng lập chỉ mục.</p></li></ol>
+<h2 id="bước-4-viết-acceptance-criteria">Bước 4. Viết Acceptance Criteria</h2>
+<p><strong>Acceptance Criteria (AC)</strong> là các điều kiện cụ thể để một Story được chấp nhận. Mô hình Given – When – Then: bối cảnh, hành động, kết quả mong đợi.</p>
+<p><strong>US-038: Gửi form liên hệ</strong></p>
+<table><thead><tr><th>Thành phần</th><th>Nội dung</th></tr></thead><tbody><tr><td>Given</td><td>Người dùng đang ở trang liên hệ</td></tr><tr><td>When</td><td>Nhập đầy đủ dữ liệu hợp lệ và nhấn gửi</td></tr><tr><td>Then</td><td>Hiển thị thông báo gửi thành công và yêu cầu được ghi nhận</td></tr></tbody></table>
+<p>Các kịch bản bổ sung, viết đủ để QA kiểm thử:</p>
+<table><thead><tr><th>Mã</th><th>Given</th><th>When</th><th>Then</th></tr></thead><tbody><tr><td>AC2</td><td>Đang ở form</td><td>Nhập email sai định dạng và gửi</td><td>Báo lỗi tại trường email, không ghi nhận yêu cầu</td></tr><tr><td>AC3</td><td>Đang ở form</td><td>Bỏ trống trường bắt buộc và gửi</td><td>Chỉ rõ trường còn thiếu, giữ nguyên dữ liệu đã nhập</td></tr><tr><td>AC4</td><td>Dữ liệu hợp lệ</td><td>Nhấn gửi liên tục nhiều lần</td><td>Chỉ có một yêu cầu được tạo</td></tr><tr><td>AC5</td><td>Gửi thành công</td><td>Hệ thống xử lý xong</td><td>Quản trị viên nhận đúng thông tin khách đã nhập</td></tr></tbody></table>
+<p><strong>Quy tắc viết AC:</strong></p>
+<ul><li><p>Mỗi kịch bản kiểm tra một hành vi.</p></li><li><p>Kết quả phải quan sát hoặc đo được. Thay “tải nhanh” bằng một ngưỡng cụ thể đã thống nhất với khách hàng.</p></li><li><p>Bao gồm cả trường hợp lỗi, không chỉ trường hợp thành công.</p></li><li><p>Mô tả hành vi, hạn chế mô tả cách lập trình.</p></li></ul>
+<p><strong>Thảo luận:</strong> nếu máy chủ email gặp sự cố, yêu cầu của khách có bị mất không? Team nên bổ sung AC nào? Gợi ý: yêu cầu vẫn được lưu trong hệ thống và thông báo được gửi lại sau.</p>
+<h2 id="bước-5-cổng-kiểm-soát-chất-lượng">Bước 5. Cổng kiểm soát chất lượng</h2>
+<table><thead><tr><th>Cổng</th><th>Thời điểm</th><th>Câu hỏi</th><th>Phạm vi</th></tr></thead><tbody><tr><td>Definition of Ready (DoR)</td><td>Trước khi bắt đầu</td><td>Đã đủ thông tin để làm chưa?</td><td>Từng Story</td></tr><tr><td>Implementation</td><td>Trong khi làm</td><td>Task đang được thực hiện đúng không?</td><td>Từng Task</td></tr><tr><td>Acceptance Criteria</td><td>Kiểm tra kết quả</td><td>Story có đáp ứng yêu cầu riêng của nó không?</td><td>Riêng mỗi Story</td></tr><tr><td>Definition of Done (DoD)</td><td>Trước khi đóng Story</td><td>Đã đạt chuẩn chất lượng chung chưa?</td><td>Chung cho mọi Story</td></tr><tr><td>UAT Sign-off</td><td>Trước Go-live</td><td>Khách hàng có nghiệm thu không?</td><td>Cả bản phát hành</td></tr></tbody></table>
+<p><strong>Mẫu DoR:</strong></p>
+<ul><li data-checked="false"><p><input type="checkbox" disabled> Story viết đúng cấu trúc, có giá trị rõ ràng.</p></li><li data-checked="false"><p><input type="checkbox" disabled> Có Acceptance Criteria.</p></li><li data-checked="false"><p><input type="checkbox" disabled> Dependency đã xác định và không chặn việc bắt đầu.</p></li><li data-checked="false"><p><input type="checkbox" disabled> Có đủ thiết kế, nội dung hoặc tài khoản cần dùng.</p></li><li data-checked="false"><p><input type="checkbox" disabled> Team đã ước lượng.</p></li></ul>
+<p><strong>Mẫu DoD:</strong></p>
+<ul><li data-checked="false"><p><input type="checkbox" disabled> Tất cả AC đạt.</p></li><li data-checked="false"><p><input type="checkbox" disabled> Đã review.</p></li><li data-checked="false"><p><input type="checkbox" disabled> Đã test, không còn lỗi nghiêm trọng.</p></li><li data-checked="false"><p><input type="checkbox" disabled> Tài liệu và deliverable đã cập nhật.</p></li></ul>
+<p><strong>Phân biệt nhanh:</strong> “Email sai định dạng phải báo lỗi” là AC của form liên hệ. “Code phải được review” là DoD vì áp dụng cho mọi Story có lập trình.</p>
+<h2 id="bước-6-ước-lượng-story-point">Bước 6. Ước lượng Story Point</h2>
+<p><strong>Story Point (SP)</strong> đo độ lớn tương đối, dựa trên ba yếu tố: khối lượng công việc, độ phức tạp, mức độ không chắc chắn và rủi ro.</p>
+<table><thead><tr><th>SP</th><th>Độ phức tạp tương đối</th></tr></thead><tbody><tr><td>1</td><td>Rất đơn giản</td></tr><tr><td>2</td><td>Đơn giản</td></tr><tr><td>3</td><td>Trung bình</td></tr><tr><td>5</td><td>Có nhiều công việc</td></tr><tr><td>8</td><td>Phức tạp</td></tr><tr><td>13</td><td>Nhiều rủi ro hoặc chưa chắc chắn</td></tr><tr><td>21</td><td>Nên xem xét chia nhỏ</td></tr></tbody></table>
+<p>Dãy Fibonacci có khoảng cách tăng dần, phản ánh việc hạng mục càng lớn thì ước lượng càng kém chính xác.</p>
+<p><strong>Cách làm:</strong> chọn một Story tham chiếu mà cả team hiểu rõ, ví dụ form liên hệ = 3 SP (giả định). Các Story khác được so sánh với nó: lớn gấp đôi, tương đương hay nhỏ hơn?</p>
+<h2 id="bước-7-planning-poker">Bước 7. Planning Poker</h2>
+<ol><li><p>Product Owner đọc Story và AC.</p></li><li><p>Team đặt câu hỏi làm rõ.</p></li><li><p>Mỗi người chọn một lá bài và giữ kín.</p></li><li><p>Lật bài cùng lúc để tránh bị ảnh hưởng bởi người nói trước.</p></li><li><p>Người cho điểm cao nhất và thấp nhất giải thích.</p></li><li><p>Bỏ phiếu lại cho đến khi đồng thuận.</p></li></ol>
+<p><strong>Ví dụ thiết kế trang chủ:</strong> Designer chọn 5, Developer chọn 8, QA chọn 8. Qua thảo luận, team nhận ra trang chủ có nhiều trạng thái tương tác và animation phức tạp, rồi thống nhất 8 SP.</p>
+<p>Không lấy trung bình một cách máy móc: con số trung bình che mất lý do chênh lệch, trong khi đó mới là thông tin cần khai thác. Nếu vẫn không thống nhất được, Story có thể còn mơ hồ: làm rõ thêm, chia nhỏ hoặc làm một nghiên cứu ngắn có giới hạn thời gian (spike).</p>
+<h2 id="bước-8-vì-sao-274-sp-không-phải-274-giờ">Bước 8. Vì sao 274 SP không phải 274 giờ?</h2>
+<table><thead><tr><th>Story</th><th>SP</th><th>Thời gian thực tế</th></tr></thead><tbody><tr><td>A</td><td>5</td><td>4 giờ</td></tr><tr><td>B</td><td>5</td><td>12 giờ</td></tr><tr><td>C</td><td>8</td><td>10 giờ</td></tr></tbody></table>
+<p>Hai Story cùng 5 SP có thể chênh nhau ba lần về giờ. Thời gian phụ thuộc năng lực team, dependency, độ quen thuộc và rủi ro kỹ thuật.</p>
+<p><strong>Velocity</strong> là số SP của các Story đạt DoD trong một Sprint. Dùng velocity thực tế của chính team, lấy qua vài Sprint, để dự báo.</p>
+<p><strong>Ví dụ tính</strong> với 251 SP trước Go-live và Sprint 2 tuần (velocity giả định):</p>
+<table><thead><tr><th>Velocity trung bình</th><th>Số Sprint (làm tròn lên)</th><th>Thời gian</th></tr></thead><tbody><tr><td>25 SP</td><td>11</td><td>22 tuần</td></tr><tr><td>30 SP</td><td>9</td><td>18 tuần</td></tr><tr><td>35 SP</td><td>8</td><td>16 tuần</td></tr></tbody></table>
+<p>Nên báo cho khách hàng một khoảng (16–22 tuần) thay vì một ngày cố định. Không so sánh velocity giữa các team vì mỗi team có thang điểm riêng.</p>
+<h2 id="bước-9-xây-dựng-product-backlog">Bước 9. Xây dựng Product Backlog</h2>
+<p>Backlog mẫu gồm 12 Epic, 63 User Story và 274 SP kể cả bảo trì, trong đó 251 SP trước Go-live (còn lại 23 SP).</p>
+<p><strong>Gợi ý phân chia 12 Epic để thực hành</strong> (minh họa, hãy điều chỉnh theo backlog mẫu của lớp):</p>
+<table><thead><tr><th>Mã</th><th>Epic</th><th>Mã</th><th>Epic</th></tr></thead><tbody><tr><td>E01</td><td>Khám phá và yêu cầu</td><td>E07</td><td>CMS</td></tr><tr><td>E02</td><td>Kiến trúc thông tin</td><td>E08</td><td>Form và tích hợp</td></tr><tr><td>E03</td><td>UX và wireframe</td><td>E09</td><td>SEO</td></tr><tr><td>E04</td><td>Nội dung</td><td>E10</td><td>QA và UAT</td></tr><tr><td>E05</td><td>Thiết kế UI</td><td>E11</td><td>Go-live và bàn giao</td></tr><tr><td>E06</td><td>Frontend</td><td>E12</td><td>Bảo trì</td></tr></tbody></table>
+<p>Các Epic trên chia theo mảng công việc cho dễ lập kế hoạch. Ở cấp Story, vẫn cần giữ nguyên tắc mỗi Story tạo ra một kết quả có giá trị.</p>
+<p><strong>Cấu trúc các cột trên Jira, ClickUp hoặc Notion:</strong></p>
+<table><thead><tr><th>Trường</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Epic ID</td><td>E05</td></tr><tr><td>Story ID</td><td>US-019</td></tr><tr><td>Story Name</td><td>Homepage Design</td></tr><tr><td>Priority</td><td>Must Have</td></tr><tr><td>Story Point</td><td>8</td></tr><tr><td>Assignee</td><td>UI Designer</td></tr><tr><td>Dependency</td><td>Approved Wireframe</td></tr><tr><td>Status</td><td>Ready</td></tr><tr><td>Deliverable</td><td>Figma Homepage</td></tr></tbody></table>
+<p>“Homepage Design” là tên ngắn để hiển thị. Phần mô tả của Story vẫn phải có câu User Story và AC.</p>
+<p><strong>Ưu tiên theo MoSCoW:</strong> Must Have (thiếu thì không thể phát hành), Should Have (quan trọng nhưng có cách tạm thay thế), Could Have (làm nếu còn nguồn lực), Won’t Have (không làm trong đợt này).</p>
+<p><strong>Sơ đồ dependency:</strong></p>
+<pre><code>UX (sitemap, wireframe)
+        |
+        v
+UI (thiết kế được duyệt) ----&gt; Frontend
+        |                          |
+        v                          v
+CMS (cấu trúc nội dung) -----&gt; Ghép dữ liệu
+                                   |
+                                   v
+                          SEO ----&gt; QA ----&gt; UAT ----&gt; Go-live</code></pre>
+<p>Một số việc có thể làm song song, ví dụ chuẩn bị nội dung và từ khóa SEO ngay từ giai đoạn UX. QA cũng nên tham gia từ lúc viết AC, không đợi đến cuối.</p>
+<h2 id="câu-hỏi-ôn-tập">Câu hỏi ôn tập</h2>
+<ol><li><p>“Thiết kế trang chủ” có phải User Story không? Vì sao?</p></li><li><p>AC khác DoD ở điểm nào?</p></li><li><p>Team cho điểm 3, 5 và 13. Bước tiếp theo là gì?</p></li><li><p>Story đã code xong nhưng chưa test có được tính vào velocity không?</p></li><li><p>274 SP có nghĩa là dự án cần 274 giờ không?</p></li></ol>
+<p><strong>Đáp án:</strong></p>
+<ol><li><p>Không. Đó là công việc thực hiện, thiếu đối tượng và giá trị.</p></li><li><p>AC riêng cho từng Story, DoD là chuẩn chung cho mọi Story.</p></li><li><p>Người cho 3 và 13 giải thích, team làm rõ rồi bỏ phiếu lại.</p></li><li><p>Không, vì chưa đạt DoD.</p></li><li><p>Không. SP là độ lớn tương đối, muốn dự báo thời gian cần velocity.</p></li></ol>
+<h2 id="đầu-ra-tuần-2-và-đánh-giá">Đầu ra tuần 2 và đánh giá</h2>
+<p>Mỗi nhóm nộp các sản phẩm sau (trọng số là đề xuất):</p>
+<table><thead><tr><th>Sản phẩm</th><th>Tiêu chí đạt</th><th>Trọng số</th></tr></thead><tbody><tr><td>Product Backlog đủ 12 Epic</td><td>Đủ các cột, có ưu tiên và SP</td><td>30%</td></tr><tr><td>Ít nhất 2 User Story chi tiết</td><td>Đúng cấu trúc, đạt INVEST</td><td>25%</td></tr><tr><td>Acceptance Criteria cho từng Story thực hành</td><td>Given – When – Then, có trường hợp lỗi</td><td>25%</td></tr><tr><td>Bảng DoR/DoD</td><td>Kiểm tra được, không mơ hồ</td><td>10%</td></tr><tr><td>Sơ đồ dependency UX, UI, CMS, SEO, QA</td><td>Đúng thứ tự, không có vòng lặp</td><td>10%</td></tr></tbody></table>
+</body>
+</html>
